@@ -6,7 +6,7 @@ struct GoalChip: View {
     let status: ColorStatus
 
     var body: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: 5) {
             RoundedRectangle(cornerRadius: 4)
                 .fill(Theme.piece(color))
                 .frame(width: 16, height: 16)
@@ -16,7 +16,7 @@ struct GoalChip: View {
                 .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(status.isSolved ? Theme.gold : Theme.textSoft.opacity(0.5))
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 8)
         .padding(.vertical, 8)
         .background(
             Capsule().fill(Theme.panel)
@@ -91,7 +91,7 @@ struct PlayArea: View {
     var body: some View {
         let status = puzzle.status
         VStack(spacing: 14) {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(status.indices, id: \.self) { color in
                     GoalChip(color: color, status: status[color])
                 }
