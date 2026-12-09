@@ -1,0 +1,1366 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "%lld단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld단계"
+          }
+        }
+      }
+    },
+    "%lld문제 통과": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld solved"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld문제 통과"
+          }
+        }
+      }
+    },
+    "12단계 · 1,200문제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 stages · 1,200 puzzles"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12단계 · 1,200문제"
+          }
+        }
+      }
+    },
+    "같은 색 조각을 끌어다 붙여 대칭인 모양을 만드세요. 조각을 톡 누르면 돌아갑니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag pieces of the same color together to make a symmetric shape. Tap a piece to rotate it."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 색 조각을 끌어다 붙여 대칭인 모양을 만드세요. 조각을 톡 누르면 돌아갑니다."
+          }
+        }
+      }
+    },
+    "같은 색 조각을 모두 붙여, 대칭인 모양 하나를 만드세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join all the pieces of one color into a single symmetric shape."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 색 조각을 모두 붙여, 대칭인 모양 하나를 만드세요."
+          }
+        }
+      }
+    },
+    "거울 대칭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirror symmetry"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거울 대칭"
+          }
+        }
+      }
+    },
+    "거울 대칭 — 반으로 접으면 딱 포개지는 모양. 축은 가로·세로·대각선 모두 됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirror symmetry — the two halves match when folded. The fold may be horizontal, vertical or diagonal."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거울 대칭 — 반으로 접으면 딱 포개지는 모양. 축은 가로·세로·대각선 모두 됩니다."
+          }
+        }
+      }
+    },
+    "거울 대칭과 점대칭이 함께": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirror and point symmetry together"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거울 대칭과 점대칭이 함께"
+          }
+        }
+      }
+    },
+    "거울에 비친 조각": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieces seen in a mirror"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거울에 비친 조각"
+          }
+        }
+      }
+    },
+    "고수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expert"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고수"
+          }
+        }
+      }
+    },
+    "그만하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그만하기"
+          }
+        }
+      }
+    },
+    "끌어서 옮기고, 두 번 눌러 돌립니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to move, double-tap to rotate"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끌어서 옮기고, 두 번 눌러 돌립니다"
+          }
+        }
+      }
+    },
+    "네 가지 색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four Colors"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네 가지 색"
+          }
+        }
+      }
+    },
+    "네 색을 한 판에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four colors on one board"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네 색을 한 판에"
+          }
+        }
+      }
+    },
+    "네 색이 모두 대칭이 되어야 합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All four colors must be symmetric."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네 색이 모두 대칭이 되어야 합니다."
+          }
+        }
+      }
+    },
+    "네 조각": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four Pieces"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네 조각"
+          }
+        }
+      }
+    },
+    "네 조각을 모두 써야 합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You must use all four pieces."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네 조각을 모두 써야 합니다."
+          }
+        }
+      }
+    },
+    "놀이 방법": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to play"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "놀이 방법"
+          }
+        }
+      }
+    },
+    "다시 도전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 도전"
+          }
+        }
+      }
+    },
+    "다시 시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시작"
+          }
+        }
+      }
+    },
+    "다시 풀기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play again"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 풀기"
+          }
+        }
+      }
+    },
+    "다음 문제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next puzzle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 문제"
+          }
+        }
+      }
+    },
+    "단계 선택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stages"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단계 선택"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "대각선": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagonals"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대각선"
+          }
+        }
+      }
+    },
+    "대칭 퍼즐": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symmetry Puzzle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대칭 퍼즐"
+          }
+        }
+      }
+    },
+    "대칭축이 대각선일 수도 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mirror line may run diagonally."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대칭축이 대각선일 수도 있습니다."
+          }
+        }
+      }
+    },
+    "돌리기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "돌리기"
+          }
+        }
+      }
+    },
+    "두 가지 색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two Colors"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 가지 색"
+          }
+        }
+      }
+    },
+    "두 조각을 붙여 대칭 만들기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join two pieces into a symmetric shape"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 조각을 붙여 대칭 만들기"
+          }
+        }
+      }
+    },
+    "뒤로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤로"
+          }
+        }
+      }
+    },
+    "뒤집기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뒤집기"
+          }
+        }
+      }
+    },
+    "마스터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마스터"
+          }
+        }
+      }
+    },
+    "마지막 단계입니다. 행운을 빕니다!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The final stage. Good luck!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 단계입니다. 행운을 빕니다!"
+          }
+        }
+      }
+    },
+    "막히면 전구를 누르세요. 처음엔 완성 모양을 점선으로 보여 주고, 한 번 더 누르면 조각을 맞춰 줍니다. 힌트를 쓰면 별이 줄어듭니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuck? Tap the light bulb. First it shows the finished shape as a dashed outline; tap again and the pieces are placed for you. Hints cost stars."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "막히면 전구를 누르세요. 처음엔 완성 모양을 점선으로 보여 주고, 한 번 더 누르면 조각을 맞춰 줍니다. 힌트를 쓰면 별이 줄어듭니다."
+          }
+        }
+      }
+    },
+    "모든 것을 한 판에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything on one board"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 것을 한 판에"
+          }
+        }
+      }
+    },
+    "모든 문제를 풀었습니다!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You solved every puzzle!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 문제를 풀었습니다!"
+          }
+        }
+      }
+    },
+    "모은 별": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모은 별"
+          }
+        }
+      }
+    },
+    "목록으로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to list"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록으로"
+          }
+        }
+      }
+    },
+    "문제 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문제 %lld"
+          }
+        }
+      }
+    },
+    "미완성": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not done"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미완성"
+          }
+        }
+      }
+    },
+    "반 바퀴 돌려도 같은 모양": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks the same after a half turn"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반 바퀴 돌려도 같은 모양"
+          }
+        }
+      }
+    },
+    "비스듬히 누운 대칭축": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mirror line can be slanted"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비스듬히 누운 대칭축"
+          }
+        }
+      }
+    },
+    "색마다 대칭인 모양을 하나씩 만드세요. 다른 색끼리는 닿아도 괜찮습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make one symmetric shape for each color. Different colors may touch."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색마다 대칭인 모양을 하나씩 만드세요. 다른 색끼리는 닿아도 괜찮습니다."
+          }
+        }
+      }
+    },
+    "색마다 따로 대칭 만들기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One symmetric shape per color"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색마다 따로 대칭 만들기"
+          }
+        }
+      }
+    },
+    "색마다 목표가 다릅니다. 위쪽 표시를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each color has its own goal. Check the markers at the top."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색마다 목표가 다릅니다. 위쪽 표시를 확인하세요."
+          }
+        }
+      }
+    },
+    "색이 여러 개면 색마다 따로 대칭을 만듭니다. 모든 색을 완성하면 통과!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With several colors, each color needs its own symmetric shape. Finish every color to clear the puzzle!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색이 여러 개면 색마다 따로 대칭을 만듭니다. 모든 색을 완성하면 통과!"
+          }
+        }
+      }
+    },
+    "서바이벌": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Survival"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서바이벌"
+          }
+        }
+      }
+    },
+    "서바이벌 최고": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Survival best"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서바이벌 최고"
+          }
+        }
+      }
+    },
+    "서바이벌은 시간 싸움입니다. 풀 때마다 시간이 늘어나고, 시간이 다 되면 탈락합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Survival is a race against the clock. Every solve adds time; when it runs out, you are eliminated."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서바이벌은 시간 싸움입니다. 풀 때마다 시간이 늘어나고, 시간이 다 되면 탈락합니다."
+          }
+        }
+      }
+    },
+    "섞인 조건": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed Goals"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "섞인 조건"
+          }
+        }
+      }
+    },
+    "세 가지 색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three Colors"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 가지 색"
+          }
+        }
+      }
+    },
+    "세 색, 세 조각씩": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three colors, three pieces each"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 색, 세 조각씩"
+          }
+        }
+      }
+    },
+    "세 색을 한 판에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three colors on one board"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 색을 한 판에"
+          }
+        }
+      }
+    },
+    "세 색이 모두 대칭이 되어야 합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All three colors must be symmetric."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 색이 모두 대칭이 되어야 합니다."
+          }
+        }
+      }
+    },
+    "세 조각": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three Pieces"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 조각"
+          }
+        }
+      }
+    },
+    "세 조각을 모두 써서 대칭인 모양 하나를 만드세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use all three pieces to make a single symmetric shape."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세 조각을 모두 써서 대칭인 모양 하나를 만드세요."
+          }
+        }
+      }
+    },
+    "시간 안에 풀지 못하면 탈락": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beat the clock or you're out"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간 안에 풀지 못하면 탈락"
+          }
+        }
+      }
+    },
+    "시작하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작하기"
+          }
+        }
+      }
+    },
+    "앞 단계에서 %lld문제를 풀면 열립니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solve %lld puzzles in the previous stage to unlock"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앞 단계에서 %lld문제를 풀면 열립니다"
+          }
+        }
+      }
+    },
+    "완성": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완성"
+          }
+        }
+      }
+    },
+    "완성!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완성!"
+          }
+        }
+      }
+    },
+    "위쪽 표시가 색마다의 목표입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The markers at the top show the goal for each color."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위쪽 표시가 색마다의 목표입니다."
+          }
+        }
+      }
+    },
+    "이번에는 점대칭! 반 바퀴 돌려도 똑같은 모양을 만드세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now point symmetry: make a shape that looks the same after a half turn."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번에는 점대칭! 반 바퀴 돌려도 똑같은 모양을 만드세요."
+          }
+        }
+      }
+    },
+    "이어하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이어하기"
+          }
+        }
+      }
+    },
+    "잠긴 문제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked puzzle"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠긴 문제"
+          }
+        }
+      }
+    },
+    "점대칭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point symmetry"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "점대칭"
+          }
+        }
+      }
+    },
+    "점대칭 — 반 바퀴 돌려도 똑같은 모양.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point symmetry — it looks the same after a half turn."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "점대칭 — 반 바퀴 돌려도 똑같은 모양."
+          }
+        }
+      }
+    },
+    "점선 모양에 맞춰 조각을 놓아 보세요. 힌트를 한 번 더 누르면 맞춰 드립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill the dashed outline with the pieces. Press Hint again and they will be placed for you."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "점선 모양에 맞춰 조각을 놓아 보세요. 힌트를 한 번 더 누르면 맞춰 드립니다."
+          }
+        }
+      }
+    },
+    "조각 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piece %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조각 %lld"
+          }
+        }
+      }
+    },
+    "조각 넷으로 모양 하나": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four pieces, one shape"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조각 넷으로 모양 하나"
+          }
+        }
+      }
+    },
+    "조각 셋으로 모양 하나": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three pieces, one shape"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조각 셋으로 모양 하나"
+          }
+        }
+      }
+    },
+    "조각은 끌어서 옮기고, 톡 누르면 돌아갑니다. '뒤집기'가 있는 단계에서는 조각을 고른 뒤 뒤집을 수도 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag a piece to move it and tap it to rotate. In stages with Flip, you can also select a piece and mirror it."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조각은 끌어서 옮기고, 톡 누르면 돌아갑니다. '뒤집기'가 있는 단계에서는 조각을 고른 뒤 뒤집을 수도 있습니다."
+          }
+        }
+      }
+    },
+    "조각을 고르고 '뒤집기'를 누르면 좌우가 바뀝니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a piece and press Flip to mirror it."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조각을 고르고 '뒤집기'를 누르면 좌우가 바뀝니다."
+          }
+        }
+      }
+    },
+    "조각을 맞춰 대칭을 완성하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit the pieces into a symmetric shape"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조각을 맞춰 대칭을 완성하세요"
+          }
+        }
+      }
+    },
+    "첫걸음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First Steps"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫걸음"
+          }
+        }
+      }
+    },
+    "최고 기록 %lld문제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best: %lld solved"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 기록 %lld문제"
+          }
+        }
+      }
+    },
+    "최고 기록!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New best!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 기록!"
+          }
+        }
+      }
+    },
+    "큰 조각부터 자리를 잡아 보세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try placing the biggest pieces first."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "큰 조각부터 자리를 잡아 보세요."
+          }
+        }
+      }
+    },
+    "탈락": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminated"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탈락"
+          }
+        }
+      }
+    },
+    "푼 문제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "푼 문제"
+          }
+        }
+      }
+    },
+    "힌트": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트"
+          }
+        }
+      }
+    },
+    "힌트 없이 풀었어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved without hints"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 없이 풀었어요"
+          }
+        }
+      }
+    },
+    "힌트는 없습니다. 풀 때마다 시간이 늘어납니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hints. Every solve adds time."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트는 없습니다. 풀 때마다 시간이 늘어납니다."
+          }
+        }
+      }
+    },
+    "힌트를 쓰지 않으면 별 셋을 받을 수 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solve it without hints to earn three stars"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트를 쓰지 않으면 별 셋을 받을 수 있어요"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
