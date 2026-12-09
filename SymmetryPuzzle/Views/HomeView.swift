@@ -10,27 +10,36 @@ struct HomeView: View {
                 Theme.background.ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    Spacer(minLength: 24)
+                    Spacer(minLength: 16)
                     wordmark
-                    Spacer(minLength: 24)
+                    Spacer(minLength: 16)
                     summary
                         .padding(.bottom, 18)
                     menu
-                    Button {
-                        showHowTo = true
-                    } label: {
-                        Label("놀이 방법", systemImage: "questionmark.circle")
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.textSoft)
-                            .padding(.vertical, 14)
+                    HStack(spacing: 28) {
+                        Button {
+                            showHowTo = true
+                        } label: {
+                            Label("놀이 방법", systemImage: "questionmark.circle")
+                        }
+                        Button {
+                            GameCenter.shared.showLeaderboard()
+                        } label: {
+                            Label("순위표", systemImage: "trophy")
+                        }
+                        .accessibilityIdentifier("leaderboards")
                     }
-                    .padding(.top, 6)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.textSoft)
+                    .padding(.vertical, 14)
+                    .padding(.top, 2)
                 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 8)
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showHowTo) { HowToPlayView() }
+            .gameCenterHelp()
         }
         .tint(Theme.gold)
     }
@@ -44,7 +53,7 @@ struct HomeView: View {
                 .init(color: 0, cells: [Cell(0, 0), Cell(1, 0), Cell(0, 1), Cell(0, 2), Cell(1, 2)]),
                 .init(color: 1, cells: [Cell(2, 0), Cell(3, 0), Cell(3, 1), Cell(3, 2), Cell(2, 2)]),
                 .init(color: 2, cells: [Cell(1, 1), Cell(2, 1)]),
-            ], cellSize: 34, symmetry: .vertical)
+            ], cellSize: 30, symmetry: .vertical)
 
             VStack(spacing: 8) {
                 Text("대칭 퍼즐")
@@ -120,6 +129,13 @@ struct HomeView: View {
                 ChapterListView()
             } label: {
                 menuLabel("단계 선택", detail: "12단계 · 1,200문제", systemName: "square.grid.3x3.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle(filled: false))
+
+            NavigationLink {
+                TimeAttackListView()
+            } label: {
+                menuLabel("타임어택", detail: "열 문제 기록 도전 · 순위표", systemName: "stopwatch.fill")
             }
             .buttonStyle(PrimaryButtonStyle(filled: false))
 

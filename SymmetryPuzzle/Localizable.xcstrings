@@ -33,6 +33,22 @@
         }
       }
     },
+    "%lld문제를 힌트 없이 가장 빨리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld puzzles, no hints, as fast as you can"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld문제를 힌트 없이 가장 빨리"
+          }
+        }
+      }
+    },
     "12단계 · 1,200문제": {
       "localizations": {
         "en": {
@@ -45,6 +61,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "12단계 · 1,200문제"
+          }
+        }
+      }
+    },
+    "Game Center에 로그인해 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to Game Center"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center에 로그인해 주세요"
           }
         }
       }
@@ -173,6 +205,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "그만하기"
+          }
+        }
+      }
+    },
+    "기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록"
+          }
+        }
+      }
+    },
+    "기록 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No record yet"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 없음"
           }
         }
       }
@@ -817,6 +881,22 @@
         }
       }
     },
+    "설정 앱 › Game Center에서 로그인하면 기록이 순위표에 올라갑니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in under Settings › Game Center to post your records to the leaderboards."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 앱 › Game Center에서 로그인하면 기록이 순위표에 올라갑니다."
+          }
+        }
+      }
+    },
     "세 가지 색": {
       "localizations": {
         "en": {
@@ -913,6 +993,38 @@
         }
       }
     },
+    "순위표": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaderboards"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "순위표"
+          }
+        }
+      }
+    },
+    "순위표 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaderboard"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "순위표 보기"
+          }
+        }
+      }
+    },
     "시간 안에 풀지 못하면 탈락": {
       "localizations": {
         "en": {
@@ -957,6 +1069,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "앞 단계에서 %lld문제를 풀면 열립니다"
+          }
+        }
+      }
+    },
+    "열 문제 기록 도전 · 순위표": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten puzzles against the clock"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "열 문제 기록 도전 · 순위표"
           }
         }
       }
@@ -1217,6 +1345,22 @@
         }
       }
     },
+    "최고 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 기록"
+          }
+        }
+      }
+    },
     "최고 기록 %lld문제": {
       "localizations": {
         "en": {
@@ -1265,6 +1409,54 @@
         }
       }
     },
+    "타임어택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Attack"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "타임어택"
+          }
+        }
+      }
+    },
+    "타임어택 %lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Attack %lld / %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "타임어택 %lld / %lld"
+          }
+        }
+      }
+    },
+    "타임어택은 한 단계에서 뽑은 열 문제를 힌트 없이 푸는 데 걸린 시간을 잽니다. Game Center에 로그인하면 기록이 순위표에 올라갑니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Attack times how long you take to solve ten puzzles from one stage without hints. Sign in to Game Center to post your records to the leaderboards."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "타임어택은 한 단계에서 뽑은 열 문제를 힌트 없이 푸는 데 걸린 시간을 잽니다. Game Center에 로그인하면 기록이 순위표에 올라갑니다."
+          }
+        }
+      }
+    },
     "탈락": {
       "localizations": {
         "en": {
@@ -1297,6 +1489,22 @@
         }
       }
     },
+    "확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
+        }
+      }
+    },
     "힌트": {
       "localizations": {
         "en": {
@@ -1325,6 +1533,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트 없이 풀었어요"
+          }
+        }
+      }
+    },
+    "힌트는 없습니다. 열 문제를 모두 풀 때까지 시계가 돕니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hints. The clock runs until all ten puzzles are solved."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트는 없습니다. 열 문제를 모두 풀 때까지 시계가 돕니다."
           }
         }
       }

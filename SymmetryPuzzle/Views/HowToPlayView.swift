@@ -65,6 +65,10 @@ struct HowToPlayView: View {
                         EmptyView()
                     }
 
+                    section("타임어택은 한 단계에서 뽑은 열 문제를 힌트 없이 푸는 데 걸린 시간을 잽니다. Game Center에 로그인하면 기록이 순위표에 올라갑니다.") {
+                        EmptyView()
+                    }
+
                     section("서바이벌은 시간 싸움입니다. 풀 때마다 시간이 늘어나고, 시간이 다 되면 탈락합니다.") {
                         EmptyView()
                     }

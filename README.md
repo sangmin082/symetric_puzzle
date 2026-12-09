@@ -4,7 +4,7 @@
 
 - Bundle ID: `com.symmetrypuzzle.game`
 - 완전 오프라인 · 데이터 수집 없음 · 한국어/영어
-- **12단계 · 1,200문제** + 서바이벌 모드
+- **12단계 · 1,200문제** + 타임어택 · 서바이벌 모드, Game Center 순위표
 
 ## 게임 규칙
 
@@ -36,6 +36,11 @@
 **서바이벌**: 60초로 시작해 연달아 푼다. 풀 때마다 시간이 늘고(조각이 많을수록 더), 두 문제마다 한 단계씩 어려워진다.
 시간이 다 되면 탈락.
 
+**타임어택**: 한 단계를 난이도 순 열 구간으로 나눠 구간마다 한 문제씩 뽑고, 힌트 없이 모두 푸는 데 걸린 시간을 잰다.
+
+**Game Center**: 타임어택 기록(단계별 순위표 12개, 1/100초)과 서바이벌 기록(1개)을 순위표에 올린다.
+로그인하지 않아도 기록은 기기에 남고, 로그인하면 최고 기록이 올라간다. 순위표 만들기는 [docs/RELEASE.md](./docs/RELEASE.md).
+
 ## 앱 구성
 
 ```
@@ -43,7 +48,7 @@ SymmetryPuzzle/
   App/      SymmetryPuzzleApp.swift
   Engine/   Geometry(칸·대칭 판정) Level(문제 형식) Puzzle(조각 이동·회전·판정·힌트)
             GameProgress(별·잠금 규칙·서바이벌 규칙) LevelData(생성된 1,200문제)
-  Views/    HomeView / ChapterListView / GameScreen / SurvivalScreen / PlayArea / BoardView / HowToPlayView / Theme …
+  Views/    HomeView / ChapterListView / GameScreen / TimeAttackScreen / SurvivalScreen / GameCenter / PlayArea / BoardView / HowToPlayView / Theme …
 Tests/SymmetryCoreTests/   엔진 단위 테스트 (Package.swift)
 tools/generate.mjs         문제 생성기 (Node) → Engine/LevelData.swift
 tools/strings.py           화면 문구(한국어·영어) → Localizable.xcstrings

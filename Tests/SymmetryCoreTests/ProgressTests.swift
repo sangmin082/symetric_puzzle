@@ -61,3 +61,34 @@ final class ProgressTests: XCTestCase {
         XCTAssertGreaterThan(Survival.bonusSeconds(for: LevelStore.all[LevelStore.count - 1]), Survival.bonusSeconds(for: LevelStore.all[0]))
     }
 }
+
+final class TimeAttackTests: XCTestCase {
+
+    func testPicksOnePuzzlePerBand() {
+        var rng = SystemRandomNumberGenerator()
+        for chapter in 0..<LevelStore.chapterCount {
+            let picks = TimeAttack.levelIndices(chapter: chapter, using: &rng)
+            XCTAssertEqual(picks.count, TimeAttack.puzzleCount)
+            XCTAssertEqual(picks, picks.sorted(), "쉬운 구간부터 차례로")
+            XCTAssertEqual(Set(picks).count, picks.count)
+            for (i, index) in picks.enumerated() {
+                XCTAssertEqual(LevelStore.chapter(of: index), chapter)
+                XCTAssertEqual((index - chapter * LevelStore.perChapter) / 10, i)
+            }
+        }
+    }
+
+    func testTimeFormat() {
+        XCTAssertEqual(TimeAttack.format(centiseconds: 0), "0:00.00")
+        XCTAssertEqual(TimeAttack.format(centiseconds: 905), "0:09.05")
+        XCTAssertEqual(TimeAttack.format(centiseconds: 8345), "1:23.45")
+        XCTAssertEqual(TimeAttack.format(centiseconds: 60000), "10:00.00")
+    }
+
+    func testLeaderboardIDs() {
+        XCTAssertEqual(Leaderboards.timeAttack(chapter: 0), "com.symmetrypuzzle.game.timeattack.01")
+        XCTAssertEqual(Leaderboards.timeAttack(chapter: 11), "com.symmetrypuzzle.game.timeattack.12")
+        XCTAssertEqual(Leaderboards.all.count, LevelStore.chapterCount + 1)
+        XCTAssertEqual(Set(Leaderboards.all).count, Leaderboards.all.count)
+    }
+}

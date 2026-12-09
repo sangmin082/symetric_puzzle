@@ -15,7 +15,7 @@ final class StoreScreenshots: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
-        app.launchArguments = language + ["-demoProgress", "YES"]
+        app.launchArguments = language + ["-demoProgress", "YES", "-disableGameCenter", "YES"]
         app.launch()
     }
 
@@ -81,5 +81,11 @@ final class StoreScreenshots: XCTestCase {
         tapButton(t("서바이벌", "Survival"))
         XCTAssertTrue(app.buttons["piece-0"].waitForExistence(timeout: 5))
         shot("6 서바이벌")
+    }
+
+    func test7_TimeAttack() {
+        tapButton(t("타임어택", "Time Attack"))
+        XCTAssertTrue(app.buttons["timeattack-1"].waitForExistence(timeout: 5))
+        shot("7 타임어택")
     }
 }

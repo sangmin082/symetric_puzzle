@@ -14,7 +14,7 @@ final class PlaythroughTests: XCTestCase {
     // MARK: - 도우미
 
     private func launch(_ extra: [String] = ["-resetProgress", "YES"]) {
-        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"] + extra
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-disableGameCenter", "YES"] + extra
         app.launch()
     }
 
@@ -145,5 +145,25 @@ final class PlaythroughTests: XCTestCase {
         let first = app.staticTexts["timer"].label
         sleep(3)
         XCTAssertNotEqual(app.staticTexts["timer"].label, first, "시간이 흐른다")
+    }
+
+    func test7_TimeAttack() {
+        launch()
+        tapButton("타임어택")
+        XCTAssertTrue(app.buttons["timeattack-1"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["timeattack-2"].exists, "잠긴 단계는 열 수 없다")
+        shot("16 타임어택 목록")
+        app.buttons["timeattack-1"].tap()
+        XCTAssertTrue(piece(0).waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["타임어택 1 / 10"].waitForExistence(timeout: 5))
+        shot("17 타임어택")
+    }
+
+    func test8_LeaderboardWithoutGameCenter() {
+        launch()
+        app.buttons["leaderboards"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5), "Game Center를 쓸 수 없으면 안내를 띄운다")
+        shot("18 순위표 안내")
+        app.alerts.firstMatch.buttons.firstMatch.tap()
     }
 }

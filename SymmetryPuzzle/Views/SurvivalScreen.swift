@@ -43,6 +43,7 @@ struct SurvivalScreen: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        .gameCenterHelp()
         .onReceive(ticker) { _ in tick() }
     }
 
@@ -134,6 +135,12 @@ struct SurvivalScreen: View {
                 VStack(spacing: 10) {
                     Button("다시 도전") { restart() }
                         .buttonStyle(PrimaryButtonStyle())
+                    Button {
+                        GameCenter.shared.showLeaderboard(Leaderboards.survival)
+                    } label: {
+                        Label("순위표 보기", systemImage: "trophy.fill")
+                    }
+                    .buttonStyle(PrimaryButtonStyle(filled: false))
                     Button("그만하기") { dismiss() }
                         .buttonStyle(PrimaryButtonStyle(filled: false))
                 }

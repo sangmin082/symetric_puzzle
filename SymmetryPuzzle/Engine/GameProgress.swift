@@ -78,3 +78,45 @@ enum Survival {
         10 + level.pieceCount * 5
     }
 }
+
+/// 타임어택: 한 단계에서 고른 문제 묶음을 힌트 없이 얼마나 빨리 푸는지 잰다.
+enum TimeAttack {
+    /// 한 판에 푸는 문제 수
+    static let puzzleCount = 10
+
+    /// 한 단계를 난이도 순 구간으로 나눠 구간마다 한 문제씩 뽑는다 — 누가 하든 쉬운 것부터 어려운 것까지 고르게 나온다.
+    static func levelIndices(chapter: Int, using rng: inout some RandomNumberGenerator) -> [Int] {
+        let range = LevelStore.range(ofChapter: chapter)
+        let band = max(range.count / puzzleCount, 1)
+        return (0..<puzzleCount).compactMap { i in
+            let start = range.lowerBound + i * band
+            return (start..<min(start + band, range.upperBound)).randomElement(using: &rng)
+        }
+    }
+
+    /// 기록 표시: 1/100초 단위 → "1:23.45"
+    static func format(centiseconds: Int) -> String {
+        let cs = max(centiseconds, 0)
+        let minutes = cs / 6000, seconds = (cs / 100) % 60, hundredths = cs % 100
+        func two(_ n: Int) -> String { n < 10 ? "0\(n)" : "\(n)" }
+        return "\(minutes):\(two(seconds)).\(two(hundredths))"
+    }
+}
+
+/// Game Center 순위표 ID. App Store Connect에 같은 ID로 만들어야 한다 (scripts/gamecenter.py).
+enum Leaderboards {
+    static let prefix = "com.symmetrypuzzle.game"
+
+    /// 서바이벌: 통과한 문제 수 (많을수록 위)
+    static let survival = "\(prefix).survival"
+
+    /// 타임어택: 단계별 기록, 1/100초 (짧을수록 위)
+    static func timeAttack(chapter: Int) -> String {
+        let n = chapter + 1
+        return "\(prefix).timeattack.\(n < 10 ? "0" : "")\(n)"
+    }
+
+    static var all: [String] {
+        (0..<LevelStore.chapterCount).map(timeAttack(chapter:)) + [survival]
+    }
+}

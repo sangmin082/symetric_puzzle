@@ -94,6 +94,23 @@ STRINGS = {
     "최고 기록 %lld문제": "Best: %lld solved",
     "다시 도전": "Try again",
     "그만하기": "Quit",
+    # 타임어택 · 순위표
+    "타임어택": "Time Attack",
+    "열 문제 기록 도전 · 순위표": "Ten puzzles against the clock",
+    "%lld문제를 힌트 없이 가장 빨리": "%lld puzzles, no hints, as fast as you can",
+    "순위표": "Leaderboards",
+    "순위표 보기": "Leaderboard",
+    "기록 없음": "No record yet",
+    "최고 기록": "Best",
+    "기록": "Time",
+    "타임어택 %lld / %lld": "Time Attack %lld / %lld",
+    "힌트는 없습니다. 열 문제를 모두 풀 때까지 시계가 돕니다.": "No hints. The clock runs until all ten puzzles are solved.",
+    "Game Center에 로그인해 주세요": "Sign in to Game Center",
+    "확인": "OK",
+    "설정 앱 › Game Center에서 로그인하면 기록이 순위표에 올라갑니다.":
+        "Sign in under Settings › Game Center to post your records to the leaderboards.",
+    "타임어택은 한 단계에서 뽑은 열 문제를 힌트 없이 푸는 데 걸린 시간을 잽니다. Game Center에 로그인하면 기록이 순위표에 올라갑니다.":
+        "Time Attack times how long you take to solve ten puzzles from one stage without hints. Sign in to Game Center to post your records to the leaderboards.",
     # 놀이 방법
     "닫기": "Close",
     "같은 색 조각을 모두 붙여, 대칭인 모양 하나를 만드세요.":

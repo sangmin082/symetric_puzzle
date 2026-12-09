@@ -13,7 +13,7 @@ let package = Package(
         .target(
             name: "SymmetryCore",
             path: "SymmetryPuzzle",
-            exclude: ["App", "Views", "Assets.xcassets", "Info.plist", "PrivacyInfo.xcprivacy",
+            exclude: ["App", "Views", "Assets.xcassets", "Info.plist", "SymmetryPuzzle.entitlements", "PrivacyInfo.xcprivacy",
                       "InfoPlist.xcstrings", "Localizable.xcstrings"],
             sources: ["Engine"]
         ),
