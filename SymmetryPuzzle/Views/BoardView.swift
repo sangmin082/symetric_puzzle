@@ -42,21 +42,26 @@ struct BlockView: View {
         let round = StrokeStyle(lineWidth: inset * 1.2, lineJoin: .round)
         ZStack(alignment: .topLeading) {
             if isSelected {
-                shape.stroke(Color.white, style: StrokeStyle(lineWidth: inset * 1.2 + 5, lineJoin: .round))
+                shape.stroke(Theme.text, style: StrokeStyle(lineWidth: inset * 1.2 + 4, lineJoin: .round))
             }
             shape.fill(color)
             shape.stroke(color, style: round)
-            // 칸마다 박힌 작은 네모 — 칸 수를 세기 쉽게
+            // 칸 사이의 가는 선 — 칸 수를 세기 쉽게
             Path { path in
-                let m = cellSize * 0.27
+                let set = Set(cells), s = cellSize
                 for c in cells {
-                    path.addRoundedRect(
-                        in: CGRect(x: CGFloat(c.x) * cellSize + m, y: CGFloat(c.y) * cellSize + m,
-                                   width: cellSize - 2 * m, height: cellSize - 2 * m),
-                        cornerSize: CGSize(width: cellSize * 0.08, height: cellSize * 0.08))
+                    let x = CGFloat(c.x) * s, y = CGFloat(c.y) * s
+                    if set.contains(Cell(c.x + 1, c.y)) {
+                        path.move(to: CGPoint(x: x + s, y: y + inset))
+                        path.addLine(to: CGPoint(x: x + s, y: y + s - inset))
+                    }
+                    if set.contains(Cell(c.x, c.y + 1)) {
+                        path.move(to: CGPoint(x: x + inset, y: y + s))
+                        path.addLine(to: CGPoint(x: x + s - inset, y: y + s))
+                    }
                 }
             }
-            .fill(Color.white.opacity(isSolved ? 0.55 : 0.2))
+            .stroke(Color.white.opacity(isSolved ? 0.6 : 0.32), lineWidth: 1)
         }
     }
 }
@@ -100,7 +105,7 @@ struct BoardView: View {
     private func grid(_ cs: CGFloat) -> some View {
         let w = CGFloat(level.width) * cs, h = CGFloat(level.height) * cs
         return ZStack {
-            RoundedRectangle(cornerRadius: 10).fill(Theme.board)
+            RoundedRectangle(cornerRadius: 6).fill(Theme.board)
             Path { path in
                 for x in 1..<level.width {
                     path.move(to: CGPoint(x: CGFloat(x) * cs, y: 0))
@@ -112,7 +117,7 @@ struct BoardView: View {
                 }
             }
             .stroke(Theme.gridLine, lineWidth: 1)
-            RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.hairline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.hairline, lineWidth: 1)
         }
         .frame(width: w, height: h)
     }
@@ -150,7 +155,7 @@ struct BoardView: View {
             .rotationEffect(.degrees(Double(piece.turns) * 90), anchor: anchor)
             .scaleEffect(x: piece.mirrored ? -1 : 1, y: 1, anchor: anchor)
             .scaleEffect(isDragging ? 1.06 : 1, anchor: anchor)
-            .shadow(color: .black.opacity(isDragging ? 0.5 : 0), radius: 8, y: 4)
+            .shadow(color: .black.opacity(isDragging ? 0.2 : 0), radius: 8, y: 4)
             .offset(x: CGFloat(piece.pivot.x + b.minX) * cs + offset.width,
                     y: CGFloat(piece.pivot.y + b.minY) * cs + offset.height)
             .gesture(dragGesture(for: piece, cs: cs), including: isLocked ? .none : .all)
@@ -205,7 +210,7 @@ struct BoardView: View {
         let cells = dragID == nil ? Array(puzzle.overlaps) : []
         return ForEach(cells, id: \.self) { cell in
             RoundedRectangle(cornerRadius: 4)
-                .fill(Theme.danger.opacity(0.45))
+                .fill(Theme.danger.opacity(0.35))
                 .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Theme.danger, lineWidth: 2.5))
                 .frame(width: cs - 4, height: cs - 4)
                 .offset(x: CGFloat(cell.x) * cs + 2, y: CGFloat(cell.y) * cs + 2)
@@ -253,12 +258,11 @@ struct AxisMark: View {
                 Path { path in
                     path.addEllipse(in: CGRect(x: mx - r, y: my - r, width: 2 * r, height: 2 * r))
                 }
-                .stroke(Color.white, lineWidth: 3)
-                .shadow(color: .black.opacity(0.6), radius: 2)
+                .stroke(Theme.text, lineWidth: 2)
                 Path { path in
                     path.addEllipse(in: CGRect(x: mx - 2.5, y: my - 2.5, width: 5, height: 5))
                 }
-                .fill(Color.white)
+                .fill(Theme.text)
             }
         }
     }
@@ -268,8 +272,7 @@ struct AxisMark: View {
             path.move(to: from)
             path.addLine(to: to)
         }
-        .stroke(Color.white, style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [7, 6]))
-        .shadow(color: .black.opacity(0.6), radius: 2)
+        .stroke(Theme.text, style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [5, 5]))
     }
 }
 

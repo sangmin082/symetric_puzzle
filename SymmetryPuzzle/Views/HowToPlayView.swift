@@ -11,11 +11,11 @@ struct HowToPlayView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     HStack {
                         Text("놀이 방법")
-                            .font(.system(.title2, design: .rounded, weight: .heavy))
+                            .font(.system(.title2, weight: .bold))
                             .foregroundStyle(Theme.text)
                         Spacer()
                         Button("닫기") { dismiss() }
-                            .foregroundStyle(Theme.gold)
+                            .foregroundStyle(Theme.accent)
                     }
                     .padding(.top, 24)
 
@@ -78,7 +78,7 @@ struct HowToPlayView: View {
             }
         }
         .presentationDetents([.large])
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
     }
 
     private func section<Figure: View>(_ text: LocalizedStringKey, @ViewBuilder figure: () -> Figure) -> some View {
@@ -96,7 +96,7 @@ struct HowToPlayView: View {
             GoalIcon(goal: goal)
                 .frame(width: 26, height: 18)
                 .padding(8)
-                .background(Capsule().fill(Theme.panel))
+                
             Text(text)
                 .font(.footnote)
                 .foregroundStyle(Theme.textSoft)

@@ -6,22 +6,18 @@ struct GoalChip: View {
     let status: ColorStatus
 
     var body: some View {
-        HStack(spacing: 5) {
-            RoundedRectangle(cornerRadius: 4)
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 3)
                 .fill(Theme.piece(color))
-                .frame(width: 16, height: 16)
-            GoalIcon(goal: status.goal)
-                .frame(width: 22, height: 16)
-            Image(systemName: status.isSolved ? "checkmark.circle.fill" : "circle")
-                .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(status.isSolved ? Theme.gold : Theme.textSoft.opacity(0.5))
+                .frame(width: 14, height: 14)
+            GoalIcon(goal: status.goal, color: status.isSolved ? Theme.text : Theme.textSoft)
+                .frame(width: 20, height: 14)
+            Image(systemName: "checkmark")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Theme.text)
+                .opacity(status.isSolved ? 1 : 0.12)
         }
-        .padding(.horizontal, 8)
         .padding(.vertical, 8)
-        .background(
-            Capsule().fill(Theme.panel)
-                .overlay(Capsule().strokeBorder(status.isSolved ? Theme.gold.opacity(0.8) : Theme.hairline, lineWidth: 1))
-        )
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("goal-\(color)")
         .accessibilityLabel(label)
@@ -74,7 +70,7 @@ struct GoalIcon: View {
                 Path { path in
                     path.addEllipse(in: CGRect(x: w / 2 - 2, y: h / 2 - 2, width: 4, height: 4))
                 }
-                .fill(Theme.gold)
+                .fill(color)
             }
         }
     }
@@ -91,7 +87,7 @@ struct PlayArea: View {
     var body: some View {
         let status = puzzle.status
         VStack(spacing: 14) {
-            HStack(spacing: 6) {
+            HStack(spacing: 18) {
                 ForEach(status.indices, id: \.self) { color in
                     GoalChip(color: color, status: status[color])
                 }
@@ -124,17 +120,18 @@ struct PlayArea: View {
             }
         }
         .disabled(selected == nil || isLocked)
-        .opacity(selected == nil || isLocked ? 0.45 : 1)
+        .opacity(selected == nil || isLocked ? 0.35 : 1)
     }
 
     private func controlButton(_ title: LocalizedStringKey, systemName: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: systemName)
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                .font(.system(.subheadline, weight: .medium))
                 .foregroundStyle(Theme.text)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panel))
+                .background(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.hairline, lineWidth: 1))
+                .contentShape(Rectangle())
         }
     }
 }

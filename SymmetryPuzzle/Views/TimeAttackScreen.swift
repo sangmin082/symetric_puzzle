@@ -9,18 +9,18 @@ struct TimeAttackListView: View {
             Theme.background.ignoresSafeArea()
             VStack(spacing: 12) {
                 ScreenHeader(title: Text("타임어택"), subtitle: Text("\(TimeAttack.puzzleCount)문제를 힌트 없이 가장 빨리")) {
-                    IconButton(systemName: "trophy.fill", label: "순위표", tint: Theme.gold) {
+                    IconButton(systemName: "trophy", label: "순위표") {
                         GameCenter.shared.showLeaderboard()
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 12)
                 ScrollView {
-                    VStack(spacing: 10) {
+                    VStack(spacing: 0) {
                         ForEach(0..<LevelStore.chapterCount, id: \.self) { chapter in
                             row(chapter)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, 20)
                     .padding(.bottom, 24)
                 }
             }
@@ -46,16 +46,12 @@ struct TimeAttackListView: View {
 
     private func card(_ chapter: Int, unlocked: Bool) -> some View {
         let best = store.timeAttackBest[chapter]
-        return HStack(spacing: 14) {
-            Text(verbatim: "\(chapter + 1)")
-                .font(.system(size: 22, weight: .heavy, design: .rounded))
-                .foregroundStyle(unlocked ? Theme.background : Theme.textSoft)
-                .frame(width: 46, height: 46)
-                .background(RoundedRectangle(cornerRadius: 12).fill(unlocked ? Theme.piece(chapter) : Theme.board))
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            RowNumber(number: chapter + 1)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(ChapterInfo.of(chapter).title)
-                    .font(.system(.headline, design: .rounded))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundStyle(Theme.text)
                 Group {
                     if !unlocked {
@@ -73,20 +69,20 @@ struct TimeAttackListView: View {
             Spacer(minLength: 0)
 
             if !unlocked {
-                Image(systemName: "lock.fill").foregroundStyle(Theme.textSoft)
+                Image(systemName: "lock").font(.system(size: 14)).foregroundStyle(Theme.textSoft)
             } else if best > 0 {
                 Text(verbatim: TimeAttack.format(centiseconds: best))
-                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .font(.system(.body, weight: .semibold))
                     .monospacedDigit()
-                    .foregroundStyle(Theme.gold)
+                    .foregroundStyle(Theme.text)
             } else {
-                Image(systemName: "chevron.right").foregroundStyle(Theme.textSoft)
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.text.opacity(0.3))
             }
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))
-        .opacity(unlocked ? 1 : 0.6)
+        .padding(.vertical, 15)
+        .opacity(unlocked ? 1 : 0.45)
         .contentShape(Rectangle())
+        .modifier(RowDivider())
     }
 }
 
@@ -134,7 +130,7 @@ struct TimeAttackScreen: View {
                     .foregroundStyle(Theme.textSoft)
                     .frame(minHeight: 34)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.bottom, 10)
 
             if let finalTime {
@@ -160,14 +156,12 @@ struct TimeAttackScreen: View {
             Image(systemName: "stopwatch")
             TimelineView(.periodic(from: .now, by: 0.1)) { context in
                 Text(verbatim: TimeAttack.format(centiseconds: finalTime ?? Int(elapsed(at: context.date) * 100)))
-                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .font(.system(.title3, weight: .bold))
                     .monospacedDigit()
             }
         }
         .foregroundStyle(Theme.text)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
-        .background(Capsule().fill(Theme.panel))
+        .padding(.trailing, 6)
         .accessibilityIdentifier("clock")
     }
 
@@ -214,20 +208,20 @@ struct TimeAttackScreen: View {
 
     private func resultOverlay(_ time: Int) -> some View {
         ZStack {
-            Color.black.opacity(0.6).ignoresSafeArea()
+            Color.black.opacity(0.28).ignoresSafeArea()
             VStack(spacing: 14) {
                 Text("기록")
-                    .font(.system(.headline, design: .rounded))
+                    .font(.system(.headline))
                     .foregroundStyle(Theme.textSoft)
                 Text(verbatim: TimeAttack.format(centiseconds: time))
-                    .font(.system(size: 44, weight: .heavy, design: .rounded))
+                    .font(.system(size: 44, weight: .bold))
                     .monospacedDigit()
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier("finalTime")
                 Group {
                     if isNewBest {
                         Text("최고 기록!")
-                            .foregroundStyle(Theme.gold)
+                            .foregroundStyle(Theme.accent)
                     } else {
                         HStack(spacing: 5) {
                             Text("최고 기록")
@@ -245,7 +239,7 @@ struct TimeAttackScreen: View {
                     Button {
                         GameCenter.shared.showLeaderboard(Leaderboards.timeAttack(chapter: chapter))
                     } label: {
-                        Label("순위표 보기", systemImage: "trophy.fill")
+                        Label("순위표 보기", systemImage: "trophy")
                     }
                     .buttonStyle(PrimaryButtonStyle(filled: false))
                     Button("그만하기") { dismiss() }
@@ -255,8 +249,8 @@ struct TimeAttackScreen: View {
             }
             .padding(24)
             .frame(maxWidth: 320)
-            .background(RoundedRectangle(cornerRadius: 22).fill(Theme.panel))
-            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Theme.hairline, lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: 18).fill(Theme.panel))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.hairline, lineWidth: 1))
             .padding(.horizontal, 28)
         }
     }

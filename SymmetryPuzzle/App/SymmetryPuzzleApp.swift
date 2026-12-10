@@ -9,7 +9,7 @@ struct SymmetryPuzzleApp: App {
         WindowGroup {
             HomeView()
                 .environmentObject(store)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
                 .onAppear {
                     gameCenter.start()
                     Store.shared.start()

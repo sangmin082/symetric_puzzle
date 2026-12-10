@@ -30,7 +30,7 @@ struct GameScreen: View {
                 PlayArea(puzzle: $puzzle, isLocked: showWin, onChange: checkSolved)
                 tip
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.bottom, 10)
 
             if showWin {
@@ -52,12 +52,12 @@ struct GameScreen: View {
     // MARK: - 위쪽
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 4) {
             IconButton(systemName: "chevron.left", label: "뒤로") { dismiss() }
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("문제 \(levelIndex + 1)")
-                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .font(.system(.headline))
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier("levelTitle")
                 HStack(spacing: 4) {
@@ -71,7 +71,7 @@ struct GameScreen: View {
             Spacer()
 
             IconButton(systemName: "arrow.counterclockwise", label: "다시 시작") { restart() }
-            IconButton(systemName: "lightbulb.fill", label: "힌트", tint: Theme.gold) { useHint() }
+            IconButton(systemName: "lightbulb", label: "힌트") { useHint() }
                 .disabled(showWin)
         }
         .padding(.top, 6)
@@ -144,10 +144,10 @@ struct GameScreen: View {
 
     private var winOverlay: some View {
         ZStack {
-            Color.black.opacity(0.55).ignoresSafeArea()
+            Color.black.opacity(0.28).ignoresSafeArea()
             VStack(spacing: 18) {
                 Text("완성!")
-                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                    .font(.system(size: 34, weight: .bold))
                     .foregroundStyle(Theme.text)
                 StarsView(count: earnedStars, size: 34)
                 Group {
@@ -167,7 +167,7 @@ struct GameScreen: View {
                     } else {
                         Text("모든 문제를 풀었습니다!")
                             .font(.headline)
-                            .foregroundStyle(Theme.gold)
+                            .foregroundStyle(Theme.accent)
                     }
                     Button("다시 풀기") { restart() }
                         .buttonStyle(PrimaryButtonStyle(filled: false))
@@ -178,8 +178,8 @@ struct GameScreen: View {
             }
             .padding(24)
             .frame(maxWidth: 320)
-            .background(RoundedRectangle(cornerRadius: 22).fill(Theme.panel))
-            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Theme.hairline, lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: 18).fill(Theme.panel))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.hairline, lineWidth: 1))
             .padding(.horizontal, 28)
         }
     }

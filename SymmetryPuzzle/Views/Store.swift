@@ -87,12 +87,12 @@ struct RemoveAdsView: View {
         ZStack {
             Theme.background.ignoresSafeArea()
             VStack(spacing: 18) {
-                Image(systemName: "lightbulb.fill")
-                    .font(.system(size: 44))
-                    .foregroundStyle(Theme.gold)
+                Image(systemName: "lightbulb")
+                    .font(.system(size: 36, weight: .light))
+                    .foregroundStyle(Theme.accent)
                     .padding(.top, 28)
                 Text("광고 제거")
-                    .font(.system(.title, design: .rounded, weight: .heavy))
+                    .font(.system(.title, weight: .bold))
                     .foregroundStyle(Theme.text)
                 Text("한 번 구매하면 광고 없이 힌트를 바로 볼 수 있습니다.")
                     .font(.callout)
@@ -104,7 +104,7 @@ struct RemoveAdsView: View {
                 if shop.adsRemoved {
                     Label("광고가 제거되었습니다", systemImage: "checkmark.circle.fill")
                         .font(.headline)
-                        .foregroundStyle(Theme.gold)
+                        .foregroundStyle(Theme.accent)
                         .accessibilityIdentifier("adsRemoved")
                 } else {
                     Button {
@@ -133,7 +133,7 @@ struct RemoveAdsView: View {
             .padding(.bottom, 12)
         }
         .presentationDetents([.medium])
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .task { await shop.loadProduct() }
         .alert("구매를 마치지 못했습니다", isPresented: $shop.failed) {
             Button("확인", role: .cancel) {}
