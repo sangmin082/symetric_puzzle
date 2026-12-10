@@ -1,0 +1,27 @@
+name: TestFlight testers
+
+# Actions 탭에서 "Run workflow"를 누르면 팀의 App Store Connect 사용자를 TestFlight 내부 테스터로 넣는다.
+# (TestFlight 워크플로도 업로드 뒤에 같은 일을 한다. 이건 빌드 없이 테스터만 다시 맞출 때 쓴다.)
+on:
+  workflow_dispatch:
+
+jobs:
+  testers:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write API key
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+      - name: Add internal testers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
+          "$RUNNER_TEMP/venv/bin/python" scripts/testers.py --bundle-id "$bundle_id"
