@@ -41,6 +41,14 @@ platform :ios do
     # 새 앱이면 배포 프로파일을 만들어 인증서 저장소에 추가한다. 기존 배포 인증서를 재사용한다.
     match(api_key: api_key, app_identifier: app_id, readonly: false)
 
+    # 프로파일이 Game Center 기능을 켜기 전에 만들어졌으면 entitlement가 빠져 있어 빌드가 실패한다.
+    # 그럴 때만 프로파일을 새로 만든다.
+    profile_path = ENV.fetch("sigh_#{app_id}_appstore_profile-path")
+    unless sh("security cms -D -i '#{profile_path}'", log: false).include?("com.apple.developer.game-center")
+      UI.important("프로파일에 Game Center entitlement가 없어 다시 만듭니다")
+      match(api_key: api_key, app_identifier: app_id, readonly: false, force: true)
+    end
+
     update_code_signing_settings(
       path: PROJECT,
       targets: [TARGET],

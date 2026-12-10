@@ -51,17 +51,34 @@ def call(method, path, params=None, body=None):
 
 
 def ensure_bundle_id(identifier, name):
+    """번들 ID가 없으면 등록하고, 그 리소스 ID를 돌려준다."""
     found = call("GET", "/v1/bundleIds", {"filter[identifier]": identifier, "limit": 200})["data"]
-    if any(b["attributes"]["identifier"] == identifier for b in found):
-        print(f"번들 ID 있음: {identifier}")
-        return
+    for b in found:
+        if b["attributes"]["identifier"] == identifier:
+            print(f"번들 ID 있음: {identifier}")
+            return b["id"]
     ascii_name = "".join(ch for ch in name if ch.isascii() and (ch.isalnum() or ch == " ")).strip()
-    call("POST", "/v1/bundleIds", body={"data": {"type": "bundleIds", "attributes": {
+    created = call("POST", "/v1/bundleIds", body={"data": {"type": "bundleIds", "attributes": {
         "identifier": identifier,
         "name": ascii_name or identifier.split(".")[-1],
         "platform": "IOS",
     }}})
     print(f"번들 ID 등록함: {identifier}")
+    return created["data"]["id"]
+
+
+def ensure_capability(bundle_resource_id, capability):
+    """번들 ID에 기능(예: GAME_CENTER)이 꺼져 있으면 켠다. API로 만든 번들 ID는 기본으로 꺼져 있다."""
+    have = call("GET", f"/v1/bundleIds/{bundle_resource_id}/bundleIdCapabilities", {"limit": 200})["data"]
+    if any(c["attributes"]["capabilityType"] == capability for c in have):
+        print(f"기능 있음: {capability}")
+        return
+    call("POST", "/v1/bundleIdCapabilities", body={"data": {
+        "type": "bundleIdCapabilities",
+        "attributes": {"capabilityType": capability},
+        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_resource_id}}},
+    }})
+    print(f"기능 켬: {capability}")
 
 
 def find_app(identifier):
@@ -95,9 +112,12 @@ def main():
     parser.add_argument("--bundle-id", required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--min-build", type=int, default=1)
+    parser.add_argument("--capability", action="append", default=[], help="번들 ID에 켤 기능 (예: GAME_CENTER)")
     args = parser.parse_args()
 
-    ensure_bundle_id(args.bundle_id, args.name)
+    bundle_resource_id = ensure_bundle_id(args.bundle_id, args.name)
+    for capability in args.capability:
+        ensure_capability(bundle_resource_id, capability)
 
     app = find_app(args.bundle_id)
     if app is None:
