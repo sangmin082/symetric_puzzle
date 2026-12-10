@@ -111,6 +111,18 @@ STRINGS = {
         "Sign in under Settings › Game Center to post your records to the leaderboards.",
     "타임어택은 한 단계에서 뽑은 열 문제를 힌트 없이 푸는 데 걸린 시간을 잽니다. Game Center에 로그인하면 기록이 순위표에 올라갑니다.":
         "Time Attack times how long you take to solve ten puzzles from one stage without hints. Sign in to Game Center to post your records to the leaderboards.",
+    # 광고 · 인앱 결제
+    "힌트 더 보기": "More hints",
+    "광고 보고 힌트 받기": "Watch an ad for a hint",
+    "광고 제거": "Remove Ads",
+    "취소": "Cancel",
+    "첫 힌트는 무료이고, 다음 힌트부터는 짧은 광고가 나옵니다.": "The first hint is free. Further hints come after a short ad.",
+    "한 번 구매하면 광고 없이 힌트를 바로 볼 수 있습니다.": "Buy once and get every hint instantly, with no ads.",
+    "광고가 제거되었습니다": "Ads removed",
+    "상품 정보를 불러오는 중…": "Loading…",
+    "구매 복원": "Restore Purchase",
+    "구매를 마치지 못했습니다": "Purchase didn't go through",
+    "잠시 뒤 다시 시도해 주세요.": "Please try again in a moment.",
     # 놀이 방법
     "닫기": "Close",
     "같은 색 조각을 모두 붙여, 대칭인 모양 하나를 만드세요.":

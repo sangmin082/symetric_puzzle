@@ -14,7 +14,7 @@ final class PlaythroughTests: XCTestCase {
     // MARK: - 도우미
 
     private func launch(_ extra: [String] = ["-resetProgress", "YES"]) {
-        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-disableGameCenter", "YES"] + extra
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-disableGameCenter", "YES", "-disableAds", "YES"] + extra
         app.launch()
     }
 

@@ -10,7 +10,11 @@ struct SymmetryPuzzleApp: App {
             HomeView()
                 .environmentObject(store)
                 .preferredColorScheme(.dark)
-                .onAppear { gameCenter.start() }
+                .onAppear {
+                    gameCenter.start()
+                    Store.shared.start()
+                    Ads.shared.start()
+                }
                 .onChange(of: gameCenter.isAuthenticated) {
                     if gameCenter.isAuthenticated { store.submitBestScores() }
                 }

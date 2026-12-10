@@ -15,7 +15,7 @@ final class StoreScreenshots: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
-        app.launchArguments = language + ["-demoProgress", "YES", "-disableGameCenter", "YES"]
+        app.launchArguments = language + ["-demoProgress", "YES", "-disableGameCenter", "YES", "-disableAds", "YES"]
         app.launch()
     }
 

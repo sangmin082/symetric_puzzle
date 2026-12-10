@@ -27,7 +27,21 @@ GitHub Pages를 `docs/` 폴더로 켜면 아래 주소가 열린다 (Settings �
 
 ## 앱 개인정보 보호
 
-- "데이터를 수집하지 않음" 선택 (앱은 인터넷에 접속하지 않는다)
+AdMob 광고가 들어가므로 "데이터를 수집함"을 고르고 아래처럼 적는다 (모두 "사용자와 연결되지 않음", 추적 용도 아님).
+
+| 데이터 | 용도 |
+|---|---|
+| 식별자 › 기기 ID | 제3자 광고 |
+| 위치 › 대략적인 위치 | 제3자 광고 |
+| 사용 데이터 › 광고 데이터, 제품 상호 작용 | 제3자 광고, 분석 |
+| 진단 › 성능 데이터, 충돌 데이터 | 앱 기능, 분석 |
+
+## 가격 · 인앱 결제
+
+- 앱 가격: 무료
+- 인앱 결제 `com.symmetrypuzzle.game.removeads` (비소모성, "광고 제거") — `In-app purchase setup` 워크플로로 만든다.
+  심사용 스크린샷(구매 화면)은 App Store Connect에서 직접 올리고, 첫 심사 때 앱 버전과 함께 제출한다.
+- 유료 앱 계약(계약, 세금 및 금융 거래)이 활성 상태여야 상품이 앱에 나타난다.
 
 ## 버전 1.0
 
@@ -58,7 +72,7 @@ GitHub Pages를 `docs/` 폴더로 켜면 아래 주소가 열린다 (Settings �
 ■ 서바이벌
 60초로 시작해 연달아 풉니다. 풀 때마다 시간이 늘어나고, 시간이 다 되면 탈락. 몇 문제까지 살아남을 수 있을까요?
 
-광고 없음 · 인앱 결제 없음 · 데이터 수집 없음 · 완전 오프라인
+첫 힌트는 무료, 더 보는 힌트에는 짧은 광고가 나옵니다. 광고는 한 번 구매로 없앨 수 있습니다.
 ```
 
 ### 키워드 (100)
@@ -112,7 +126,7 @@ Stuck? Tap the light bulb. First you see the finished shape as a dashed outline;
 ■ Survival
 Start with 60 seconds and solve one puzzle after another. Every solve adds time; when it runs out, you are eliminated. How long can you last?
 
-No ads · No in-app purchases · No data collected · Fully offline
+The first hint is always free; further hints show a short ad. A one-time purchase removes ads.
 ```
 
 키워드:

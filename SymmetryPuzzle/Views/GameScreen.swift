@@ -9,6 +9,8 @@ struct GameScreen: View {
     @State private var puzzle: Puzzle
     @State private var showWin = false
     @State private var earnedStars = 0
+    @State private var askAd = false
+    @State private var showStore = false
 
     init(levelIndex: Int) {
         let index = min(max(levelIndex, 0), LevelStore.count - 1)
@@ -37,6 +39,14 @@ struct GameScreen: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        .confirmationDialog("힌트 더 보기", isPresented: $askAd, titleVisibility: .visible) {
+            Button("광고 보고 힌트 받기") { Ads.shared.show { granted in if granted { applyHint() } } }
+            Button("광고 제거") { showStore = true }
+            Button("취소", role: .cancel) {}
+        } message: {
+            Text("첫 힌트는 무료이고, 다음 힌트부터는 짧은 광고가 나옵니다.")
+        }
+        .sheet(isPresented: $showStore) { RemoveAdsView() }
     }
 
     // MARK: - 위쪽
@@ -94,7 +104,18 @@ struct GameScreen: View {
         withAnimation(.spring(duration: 0.35).delay(0.45)) { showWin = true }
     }
 
+    /// 문제마다 첫 힌트는 무료, 그다음부터는 광고를 본 뒤에 준다 (광고 제거를 샀으면 바로).
     private func useHint() {
+        guard !showWin else { return }
+        if puzzle.hintsUsed >= 1 && Ads.shared.isActive {
+            askAd = true
+        } else {
+            applyHint()
+        }
+    }
+
+    private func applyHint() {
+        guard !showWin else { return }
         withAnimation(.snappy(duration: 0.3)) { _ = puzzle.useHint() }
         Haptics.tap()
         checkSolved()

@@ -60,3 +60,12 @@
 TestFlight 워크플로는 업로드 뒤에 `scripts/testers.py`로 팀의 App Store Connect 사용자 전원을
 내부 테스트 그룹 `Internal`(모든 빌드 자동 접근)에 넣습니다. 빌드 없이 테스터만 다시 맞추려면
 Actions 탭 → **TestFlight testers → Run workflow**.
+
+## 광고 · 인앱 결제
+
+- 문제마다 첫 힌트는 무료, 다음 힌트부터 광고가 나온다. 광고가 준비되지 않았으면 광고 없이 힌트를 준다.
+- AdMob 앱 ID는 `SymmetryPuzzle/Info.plist`의 `GADApplicationIdentifier`, 광고 단위 ID는 `SymmetryPuzzle/Views/Ads.swift`에 있다.
+  `Unit.interstitial`에 전면 광고 단위 ID를 넣으면 전면 광고를, 비워 두면 보상형 광고를 쓴다. 디버그 빌드는 구글 시험용 광고만 나온다.
+- '광고 제거' 상품(`com.symmetrypuzzle.game.removeads`)은 Actions 탭 → **In-app purchase setup → Run workflow**로 만든다.
+  심사용 스크린샷은 App Store Connect에서 직접 올린다. TestFlight에서는 샌드박스 결제로 시험할 수 있다(실제 청구 없음).
+- UI 테스트와 스크린샷은 `-disableAds YES`로 광고를 끈다.
