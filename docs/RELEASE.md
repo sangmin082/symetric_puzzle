@@ -54,3 +54,9 @@
    `ios-certificates`의 이 앱 프로파일을 지운 뒤 다시 실행하세요.
 3. 출시할 때는 앱 버전 페이지에서 Game Center를 켜고 순위표를 버전에 추가해 함께 심사에 냅니다.
    TestFlight(샌드박스)에서는 순위표를 만든 직후부터 동작합니다.
+
+## TestFlight 테스터
+
+TestFlight 워크플로는 업로드 뒤에 `scripts/testers.py`로 팀의 App Store Connect 사용자 전원을
+내부 테스트 그룹 `Internal`(모든 빌드 자동 접근)에 넣습니다. 빌드 없이 테스터만 다시 맞추려면
+Actions 탭 → **TestFlight testers → Run workflow**.

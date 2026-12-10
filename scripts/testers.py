@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""App Store Connect API로 TestFlight 내부 테스터를 설정한다.
+
+- 앱에 내부 테스트 그룹이 없으면 만든다(모든 빌드에 자동으로 접근).
+- 팀의 App Store Connect 사용자 전원을 그 그룹의 테스터로 넣는다.
+  이메일을 코드나 로그에 남기지 않도록, 누구를 넣을지는 계정의 사용자 목록에서 읽는다.
+
+환경 변수: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH
+"""
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from asc import API, call, find_app, summary, token
+
+GROUP_NAME = "Internal"
+
+
+def attempt(method, path, body):
+    """실패해도 멈추지 않는 호출. (성공 여부, 상태 코드, 오류 본문)을 돌려준다."""
+    req = urllib.request.Request(API + path, data=json.dumps(body).encode(), method=method)
+    req.add_header("Authorization", "Bearer " + token())
+    req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req) as res:
+            res.read()
+            return True, res.status, ""
+    except urllib.error.HTTPError as e:
+        return False, e.code, e.read().decode(errors="replace")
+
+
+def internal_group(app_id):
+    groups = call("GET", "/v1/betaGroups", {"filter[app]": app_id, "limit": 200})["data"]
+    for group in groups:
+        if group["attributes"].get("isInternalGroup"):
+            print(f"내부 테스트 그룹 있음: {group['attributes']['name']}")
+            return group["id"]
+    created = call("POST", "/v1/betaGroups", body={"data": {
+        "type": "betaGroups",
+        "attributes": {"name": GROUP_NAME, "isInternalGroup": True, "hasAccessToAllBuilds": True},
+        "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+    }})
+    print(f"내부 테스트 그룹 만듦: {GROUP_NAME}")
+    return created["data"]["id"]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bundle-id", required=True)
+    args = parser.parse_args()
+
+    app = find_app(args.bundle_id)
+    if app is None:
+        sys.exit(f"::error::App Store Connect에 {args.bundle_id} 앱이 없습니다.")
+    group_id = internal_group(app["id"])
+
+    users = call("GET", "/v1/users", {"limit": 200})["data"]
+    added, failed = 0, 0
+    for user in users:
+        attrs = user["attributes"]
+        email = attrs.get("username")
+        if not email:
+            continue
+        found = call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 1})["data"]
+        if found:
+            ok, code, detail = attempt("POST", f"/v1/betaGroups/{group_id}/relationships/betaTesters",
+                                       {"data": [{"type": "betaTesters", "id": found[0]["id"]}]})
+        else:
+            ok, code, detail = attempt("POST", "/v1/betaTesters", {"data": {
+                "type": "betaTesters",
+                "attributes": {"email": email, "firstName": attrs.get("firstName"), "lastName": attrs.get("lastName")},
+                "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": group_id}]}},
+            }})
+        if ok or code == 409:   # 409: 이미 그룹에 있음
+            added += 1
+        else:
+            failed += 1
+            # 오류 본문에 이메일이 섞여 나올 수 있어 가린다
+            print(f"::warning::테스터 추가 실패 ({code}): {detail.replace(email, '<email>')[:400]}")
+
+    summary(f"## TestFlight 내부 테스터\n\n팀 사용자 {len(users)}명 중 {added}명이 '{GROUP_NAME}' 그룹에 있습니다"
+            + (f" (실패 {failed}명)." if failed else ".")
+            + "\n\n빌드 처리가 끝나면 TestFlight 앱에 나타납니다.")
+    if added == 0:
+        sys.exit("::error::테스터를 한 명도 넣지 못했습니다.")
+
+
+if __name__ == "__main__":
+    main()

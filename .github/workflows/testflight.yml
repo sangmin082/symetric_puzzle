@@ -54,7 +54,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
           "$RUNNER_TEMP/venv/bin/python" scripts/asc.py \
-            --bundle-id "$BUNDLE_ID" --name "$APP_NAME" --min-build "${{ github.run_number }}"
+            --bundle-id "$BUNDLE_ID" --name "$APP_NAME" --min-build "${{ github.run_number }}" \
+            --capability GAME_CENTER
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -65,6 +66,12 @@ jobs:
         env:
           BUILD_NUMBER: ${{ steps.asc.outputs.build_number }}
         run: bundle exec fastlane beta
+
+      # 팀 사용자를 내부 테스터로 넣는다. 실패해도 업로드는 이미 끝났으므로 워크플로는 성공으로 둔다.
+      - name: Add internal testers
+        continue-on-error: true
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" scripts/testers.py --bundle-id "$BUNDLE_ID"
 
       - name: Summary
         run: |
