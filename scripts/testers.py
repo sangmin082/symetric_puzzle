@@ -58,8 +58,21 @@ def main():
         sys.exit(f"::error::App Store Connect에 {args.bundle_id} 앱이 없습니다.")
     group_id = internal_group(app["id"])
 
+    # 빌드 상태를 보여 준다 — 초대 메일은 처리가 끝난 빌드가 있어야 온다
+    builds = call("GET", "/v1/builds", {"filter[app]": app["id"], "sort": "-uploadedDate", "limit": 5,
+                                        "include": "buildBetaDetail"})
+    details = {d["id"]: d["attributes"] for d in builds.get("included", []) if d["type"] == "buildBetaDetails"}
+    lines = []
+    for build in builds["data"]:
+        attrs = build["attributes"]
+        linked = build.get("relationships", {}).get("buildBetaDetail", {}).get("data") or {}
+        beta = details.get(linked.get("id"), {})
+        lines.append(f"| {attrs.get('version')} | {attrs.get('processingState')} | {attrs.get('expired')} "
+                     f"| {attrs.get('usesNonExemptEncryption')} | {beta.get('internalBuildState')} |")
+        print("빌드", lines[-1])
+
     users = call("GET", "/v1/users", {"limit": 200})["data"]
-    added, failed = 0, 0
+    added, failed, invited = 0, 0, 0
     for user in users:
         attrs = user["attributes"]
         email = attrs.get("username")
@@ -77,6 +90,20 @@ def main():
             }})
         if ok or code == 409:   # 409: 이미 그룹에 있음
             added += 1
+            # 초대 메일을 (다시) 보낸다. 이미 수락한 테스터면 애플이 거절하는데, 그건 문제가 아니다.
+            tester = found or call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 1})["data"]
+            if tester:
+                state = call("GET", f"/v1/betaTesters/{tester[0]['id']}")["data"]["attributes"]
+                sent, icode, idetail = attempt("POST", "/v1/betaTesterInvitations", {"data": {
+                    "type": "betaTesterInvitations",
+                    "relationships": {
+                        "app": {"data": {"type": "apps", "id": app["id"]}},
+                        "betaTester": {"data": {"type": "betaTesters", "id": tester[0]["id"]}},
+                    },
+                }})
+                invited += 1 if sent else 0
+                print(f"테스터 상태 {state.get('state')} / 초대 방식 {state.get('inviteType')} / "
+                      f"초대 메일 {'보냄' if sent else f'안 보냄 ({icode}): ' + idetail.replace(email, '<email>')[:300]}")
         else:
             failed += 1
             # 오류 본문에 이메일이 섞여 나올 수 있어 가린다
@@ -84,7 +111,8 @@ def main():
 
     summary(f"## TestFlight 내부 테스터\n\n팀 사용자 {len(users)}명 중 {added}명이 '{GROUP_NAME}' 그룹에 있습니다"
             + (f" (실패 {failed}명)." if failed else ".")
-            + "\n\n빌드 처리가 끝나면 TestFlight 앱에 나타납니다.")
+            + f"\n\n초대 메일 {invited}통을 보냈습니다. 빌드 처리가 끝나면 TestFlight 앱에 나타납니다.\n\n"
+            "| 빌드 | 처리 상태 | 만료 | 암호화 사용 | 내부 테스트 상태 |\n|---|---|---|---|---|\n" + "\n".join(lines))
     if added == 0:
         sys.exit("::error::테스터를 한 명도 넣지 못했습니다.")
 
