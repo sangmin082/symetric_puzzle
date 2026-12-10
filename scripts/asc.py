@@ -69,7 +69,7 @@ def ensure_bundle_id(identifier, name):
 
 def ensure_capability(bundle_resource_id, capability):
     """번들 ID에 기능(예: GAME_CENTER)이 꺼져 있으면 켠다. API로 만든 번들 ID는 기본으로 꺼져 있다."""
-    have = call("GET", f"/v1/bundleIds/{bundle_resource_id}/bundleIdCapabilities", {"limit": 200})["data"]
+    have = call("GET", f"/v1/bundleIds/{bundle_resource_id}/bundleIdCapabilities")["data"]
     if any(c["attributes"]["capabilityType"] == capability for c in have):
         print(f"기능 있음: {capability}")
         return
