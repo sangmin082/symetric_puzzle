@@ -88,14 +88,6 @@ struct ChapterListView: View {
                     Text(info.detail)
                         .font(.caption)
                         .foregroundStyle(Theme.textSoft)
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Rectangle().fill(Theme.hairline)
-                            Rectangle().fill(Theme.accent).frame(width: geo.size.width * CGFloat(solved) / CGFloat(max(total, 1)))
-                        }
-                    }
-                    .frame(height: 2)
-                    .padding(.top, 3)
                 } else {
                     Text("앞 단계에서 \(GameProgress.solvesToUnlockChapter)문제를 풀면 열립니다")
                         .font(.caption)
