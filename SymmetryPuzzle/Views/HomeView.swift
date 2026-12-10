@@ -2,7 +2,9 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var store: ProgressStore
+    @ObservedObject private var shop = Store.shared
     @State private var showHowTo = false
+    @State private var showStore = false
 
     var body: some View {
         NavigationStack {
@@ -16,7 +18,7 @@ struct HomeView: View {
                     summary
                         .padding(.bottom, 18)
                     menu
-                    HStack(spacing: 28) {
+                    HStack(spacing: 20) {
                         Button {
                             showHowTo = true
                         } label: {
@@ -28,6 +30,14 @@ struct HomeView: View {
                             Label("순위표", systemImage: "trophy")
                         }
                         .accessibilityIdentifier("leaderboards")
+                        if !shop.adsRemoved {
+                            Button {
+                                showStore = true
+                            } label: {
+                                Label("광고 제거", systemImage: "nosign")
+                            }
+                            .accessibilityIdentifier("removeAds")
+                        }
                     }
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSoft)
@@ -39,6 +49,7 @@ struct HomeView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showHowTo) { HowToPlayView() }
+            .sheet(isPresented: $showStore) { RemoveAdsView() }
             .gameCenterHelp()
         }
         .tint(Theme.gold)

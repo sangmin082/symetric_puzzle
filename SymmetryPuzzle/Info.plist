@@ -6,6 +6,15 @@
 	<string>대칭 퍼즐</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>ko</string>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-1063542820867439~7368979159</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

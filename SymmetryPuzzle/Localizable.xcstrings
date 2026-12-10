@@ -193,6 +193,86 @@
         }
       }
     },
+    "광고 보고 힌트 받기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch an ad for a hint"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 보고 힌트 받기"
+          }
+        }
+      }
+    },
+    "광고 제거": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Ads"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 제거"
+          }
+        }
+      }
+    },
+    "광고가 제거되었습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ads removed"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고가 제거되었습니다"
+          }
+        }
+      }
+    },
+    "구매 복원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchase"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 복원"
+          }
+        }
+      }
+    },
+    "구매를 마치지 못했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase didn't go through"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매를 마치지 못했습니다"
+          }
+        }
+      }
+    },
     "그만하기": {
       "localizations": {
         "en": {
@@ -753,6 +833,22 @@
         }
       }
     },
+    "상품 정보를 불러오는 중…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상품 정보를 불러오는 중…"
+          }
+        }
+      }
+    },
     "색마다 대칭인 모양을 하나씩 만드세요. 다른 색끼리는 닿아도 괜찮습니다.": {
       "localizations": {
         "en": {
@@ -1185,6 +1281,22 @@
         }
       }
     },
+    "잠시 뒤 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please try again in a moment."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠시 뒤 다시 시도해 주세요."
+          }
+        }
+      }
+    },
     "점대칭": {
       "localizations": {
         "en": {
@@ -1329,6 +1441,22 @@
         }
       }
     },
+    "첫 힌트는 무료이고, 다음 힌트부터는 짧은 광고가 나옵니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first hint is free. Further hints come after a short ad."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫 힌트는 무료이고, 다음 힌트부터는 짧은 광고가 나옵니다."
+          }
+        }
+      }
+    },
     "첫걸음": {
       "localizations": {
         "en": {
@@ -1389,6 +1517,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "최고 기록!"
+          }
+        }
+      }
+    },
+    "취소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
           }
         }
       }
@@ -1489,6 +1633,22 @@
         }
       }
     },
+    "한 번 구매하면 광고 없이 힌트를 바로 볼 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy once and get every hint instantly, with no ads."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 구매하면 광고 없이 힌트를 바로 볼 수 있습니다."
+          }
+        }
+      }
+    },
     "확인": {
       "localizations": {
         "en": {
@@ -1517,6 +1677,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트"
+          }
+        }
+      }
+    },
+    "힌트 더 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More hints"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 더 보기"
           }
         }
       }

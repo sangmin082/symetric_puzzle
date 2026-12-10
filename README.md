@@ -3,7 +3,7 @@
 같은 색 조각을 맞춰 대칭인 모양을 만드는 퍼즐. SwiftUI로 만든 네이티브 iOS 게임.
 
 - Bundle ID: `com.symmetrypuzzle.game`
-- 완전 오프라인 · 데이터 수집 없음 · 한국어/영어
+- 한국어/영어 · 힌트 광고(AdMob)와 광고 제거 인앱 결제(StoreKit 2)
 - **12단계 · 1,200문제** + 타임어택 · 서바이벌 모드, Game Center 순위표
 
 ## 게임 규칙
