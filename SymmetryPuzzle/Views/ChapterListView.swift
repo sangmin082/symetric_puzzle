@@ -8,11 +8,11 @@ struct ScreenHeader<Trailing: View>: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 4) {
             IconButton(systemName: "chevron.left", label: "뒤로") { dismiss() }
             VStack(alignment: .leading, spacing: 1) {
                 title
-                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .font(.system(.headline))
                     .foregroundStyle(Theme.text)
                 if let subtitle {
                     subtitle
@@ -42,14 +42,14 @@ struct ChapterListView: View {
             Theme.background.ignoresSafeArea()
             VStack(spacing: 12) {
                 ScreenHeader(title: Text("단계 선택"))
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, 12)
                 ScrollView {
-                    VStack(spacing: 10) {
+                    VStack(spacing: 0) {
                         ForEach(0..<LevelStore.chapterCount, id: \.self) { chapter in
                             row(chapter)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, 20)
                     .padding(.bottom, 24)
                 }
             }
@@ -77,23 +77,17 @@ struct ChapterListView: View {
         let info = ChapterInfo.of(chapter)
         let total = LevelStore.range(ofChapter: chapter).count
         let solved = store.progress.solvedCount(inChapter: chapter)
-        return HStack(spacing: 14) {
-            Text(verbatim: "\(chapter + 1)")
-                .font(.system(size: 22, weight: .heavy, design: .rounded))
-                .foregroundStyle(unlocked ? Theme.background : Theme.textSoft)
-                .frame(width: 46, height: 46)
-                .background(RoundedRectangle(cornerRadius: 12).fill(unlocked ? Theme.piece(chapter) : Theme.board))
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            RowNumber(number: chapter + 1)
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(info.title)
-                    .font(.system(.headline, design: .rounded))
+                    .font(.system(.body, weight: .semibold))
                     .foregroundStyle(Theme.text)
                 if unlocked {
                     Text(info.detail)
                         .font(.caption)
                         .foregroundStyle(Theme.textSoft)
-                    ProgressView(value: Double(solved), total: Double(total))
-                        .tint(Theme.gold)
                 } else {
                     Text("앞 단계에서 \(GameProgress.solvesToUnlockChapter)문제를 풀면 열립니다")
                         .font(.caption)
@@ -106,24 +100,25 @@ struct ChapterListView: View {
             if unlocked {
                 VStack(alignment: .trailing, spacing: 4) {
                     Text(verbatim: "\(solved)/\(total)")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .font(.system(.subheadline, weight: .medium).monospacedDigit())
                         .foregroundStyle(Theme.text)
                     HStack(spacing: 2) {
                         Image(systemName: "star.fill").font(.system(size: 10))
                         Text(verbatim: "\(store.progress.stars(inChapter: chapter))")
-                            .font(.system(.caption, design: .rounded))
+                            .font(.system(.caption))
                     }
-                    .foregroundStyle(Theme.gold)
+                    .foregroundStyle(Theme.textSoft)
                 }
             } else {
-                Image(systemName: "lock.fill")
+                Image(systemName: "lock")
+                    .font(.system(size: 14))
                     .foregroundStyle(Theme.textSoft)
             }
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))
-        .opacity(unlocked ? 1 : 0.6)
+        .padding(.vertical, 15)
+        .opacity(unlocked ? 1 : 0.45)
         .contentShape(Rectangle())
+        .modifier(RowDivider())
     }
 }
 
@@ -141,10 +136,10 @@ struct LevelGridView: View {
             VStack(spacing: 12) {
                 ScreenHeader(title: Text(info.title), subtitle: Text(info.detail)) {
                     Text("\(chapter + 1)단계")
-                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .font(.system(.subheadline))
                         .foregroundStyle(Theme.textSoft)
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 12)
 
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 8) {
@@ -169,7 +164,7 @@ struct LevelGridView: View {
             } label: {
                 VStack(spacing: 5) {
                     Text(verbatim: "\(index + 1)")
-                        .font(.system(.headline, design: .rounded))
+                        .font(.system(.callout, weight: .medium).monospacedDigit())
                         .foregroundStyle(Theme.text)
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
@@ -177,21 +172,20 @@ struct LevelGridView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 58)
                 .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Theme.panel)
-                        .overlay(RoundedRectangle(cornerRadius: 12)
-                            .strokeBorder(stars == 0 ? Theme.gold.opacity(0.9) : Color.clear, lineWidth: 1.5))
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(stars == 0 ? Theme.panel : Color.clear)
+                        .overlay(RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(stars == 0 ? Theme.accent : Theme.hairline, lineWidth: 1))
                 )
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("level-\(index + 1)")
             .accessibilityLabel(Text("문제 \(index + 1)"))
         } else {
-            Image(systemName: "lock.fill")
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.textSoft.opacity(0.6))
+            Image(systemName: "lock")
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.text.opacity(0.25))
                 .frame(maxWidth: .infinity, minHeight: 58)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.board))
                 .accessibilityLabel(Text("잠긴 문제"))
         }
     }

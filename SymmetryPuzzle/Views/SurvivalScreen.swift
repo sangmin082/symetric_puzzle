@@ -34,7 +34,7 @@ struct SurvivalScreen: View {
                     .foregroundStyle(Theme.textSoft)
                     .frame(minHeight: 34)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.bottom, 10)
 
             if isOver {
@@ -51,20 +51,18 @@ struct SurvivalScreen: View {
         HStack(spacing: 6) {
             if let bonusFlash {
                 Text(verbatim: "+\(bonusFlash)")
-                    .font(.system(.subheadline, design: .rounded, weight: .bold))
-                    .foregroundStyle(Theme.gold)
+                    .font(.system(.subheadline, weight: .bold))
+                    .foregroundStyle(Theme.accent)
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
             Image(systemName: "timer")
             Text(verbatim: String(format: "%d:%02d", remaining / 60, remaining % 60))
-                .font(.system(.title3, design: .rounded, weight: .bold))
+                .font(.system(.title3, weight: .bold))
                 .monospacedDigit()
                 .accessibilityIdentifier("timer")
         }
         .foregroundStyle(remaining <= 10 ? Theme.danger : Theme.text)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
-        .background(Capsule().fill(Theme.panel))
+        .padding(.trailing, 6)
     }
 
     // MARK: - 진행
@@ -113,18 +111,18 @@ struct SurvivalScreen: View {
 
     private var overOverlay: some View {
         ZStack {
-            Color.black.opacity(0.6).ignoresSafeArea()
+            Color.black.opacity(0.28).ignoresSafeArea()
             VStack(spacing: 16) {
                 Text("탈락")
-                    .font(.system(size: 38, weight: .heavy, design: .rounded))
+                    .font(.system(size: 38, weight: .bold))
                     .foregroundStyle(Theme.danger)
                 Text("\(round)문제 통과")
-                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .font(.system(.title2, weight: .bold))
                     .foregroundStyle(Theme.text)
                 Group {
                     if isNewBest {
                         Text("최고 기록!")
-                            .foregroundStyle(Theme.gold)
+                            .foregroundStyle(Theme.accent)
                     } else {
                         Text("최고 기록 \(store.survivalBest)문제")
                             .foregroundStyle(Theme.textSoft)
@@ -138,7 +136,7 @@ struct SurvivalScreen: View {
                     Button {
                         GameCenter.shared.showLeaderboard(Leaderboards.survival)
                     } label: {
-                        Label("순위표 보기", systemImage: "trophy.fill")
+                        Label("순위표 보기", systemImage: "trophy")
                     }
                     .buttonStyle(PrimaryButtonStyle(filled: false))
                     Button("그만하기") { dismiss() }
@@ -148,8 +146,8 @@ struct SurvivalScreen: View {
             }
             .padding(24)
             .frame(maxWidth: 320)
-            .background(RoundedRectangle(cornerRadius: 22).fill(Theme.panel))
-            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Theme.hairline, lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: 18).fill(Theme.panel))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.hairline, lineWidth: 1))
             .padding(.horizontal, 28)
         }
     }

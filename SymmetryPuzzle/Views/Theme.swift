@@ -1,23 +1,24 @@
 import SwiftUI
 
-/// 앱 전역 팔레트 — 어두운 무대 위에 선명한 조각. 다크 톤 하나로 고정한다.
+/// 앱 전역 팔레트 — 종이 같은 밝은 바탕에 먹색 글자, 색은 조각에만 쓴다. 밝은 톤 하나로 고정한다.
 enum Theme {
-    static let background = Color(red: 0.055, green: 0.063, blue: 0.110)
-    static let panel = Color(red: 0.098, green: 0.114, blue: 0.188)
-    static let board = Color(red: 0.078, green: 0.090, blue: 0.153)
-    static let gridLine = Color.white.opacity(0.07)
-    static let text = Color.white
-    static let textSoft = Color.white.opacity(0.62)
-    static let hairline = Color.white.opacity(0.12)
-    static let gold = Color(red: 1.0, green: 0.80, blue: 0.27)
-    static let danger = Color(red: 1.0, green: 0.27, blue: 0.33)
+    static let background = Color(red: 0.957, green: 0.949, blue: 0.925)
+    static let panel = Color.white
+    static let board = Color(red: 0.984, green: 0.980, blue: 0.965)
+    static let text = Color(red: 0.106, green: 0.102, blue: 0.090)
+    static let textSoft = text.opacity(0.55)
+    static let hairline = text.opacity(0.12)
+    static let gridLine = text.opacity(0.06)
+    /// 강조도 먹색 하나 — 버튼, 별, 완성 표시
+    static let accent = text
+    static let danger = Color(red: 0.84, green: 0.22, blue: 0.20)
 
     /// 조각 색 (색각 이상에도 구분되도록 빨강·파랑·노랑·보라)
     static let pieceColors: [Color] = [
-        Color(red: 1.00, green: 0.42, blue: 0.42),
-        Color(red: 0.30, green: 0.67, blue: 0.97),
-        Color(red: 1.00, green: 0.83, blue: 0.23),
-        Color(red: 0.69, green: 0.59, blue: 0.99),
+        Color(red: 0.90, green: 0.35, blue: 0.27),
+        Color(red: 0.24, green: 0.47, blue: 0.87),
+        Color(red: 0.95, green: 0.72, blue: 0.20),
+        Color(red: 0.52, green: 0.40, blue: 0.80),
     ]
 
     static func piece(_ index: Int) -> Color { pieceColors[index % pieceColors.count] }
@@ -29,22 +30,22 @@ struct PrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.headline, design: .rounded))
+            .font(.system(.body, weight: .semibold))
             .padding(.vertical, 15)
             .padding(.horizontal, 18)
             .frame(maxWidth: .infinity)
             .foregroundStyle(filled ? Theme.background : Theme.text)
             .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(filled ? Theme.gold : Theme.panel)
-                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(filled ? Color.clear : Theme.hairline, lineWidth: 1))
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(filled ? Theme.accent : Color.clear)
+                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(filled ? Color.clear : Theme.hairline, lineWidth: 1))
             )
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 
-/// 화면 위쪽의 둥근 아이콘 버튼
+/// 화면 위쪽의 아이콘 버튼 (바탕 없이 아이콘만)
 struct IconButton: View {
     let systemName: String
     let label: LocalizedStringKey
@@ -54,12 +55,31 @@ struct IconButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(size: 18, weight: .medium))
                 .foregroundStyle(tint)
-                .frame(width: 42, height: 42)
-                .background(Circle().fill(Theme.panel))
+                .frame(width: 40, height: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel(label)
+    }
+}
+
+/// 목록 줄 앞에 붙는 두 자리 번호
+struct RowNumber: View {
+    let number: Int
+
+    var body: some View {
+        Text(verbatim: String(format: "%02d", number))
+            .font(.system(size: 15, weight: .medium).monospacedDigit())
+            .foregroundStyle(Theme.textSoft)
+            .frame(width: 30, alignment: .leading)
+    }
+}
+
+/// 목록 줄 아래의 가는 선
+struct RowDivider: ViewModifier {
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
     }
 }
 
@@ -71,9 +91,9 @@ struct StarsView: View {
     var body: some View {
         HStack(spacing: size * 0.15) {
             ForEach(0..<3, id: \.self) { i in
-                Image(systemName: i < count ? "star.fill" : "star")
+                Image(systemName: "star.fill")
                     .font(.system(size: size))
-                    .foregroundStyle(i < count ? Theme.gold : Theme.textSoft.opacity(0.5))
+                    .foregroundStyle(i < count ? Theme.accent : Theme.text.opacity(0.18))
             }
         }
         .accessibilityHidden(true)
