@@ -193,22 +193,6 @@
         }
       }
     },
-    "광고 보고 힌트 받기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Watch an ad for a hint"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "광고 보고 힌트 받기"
-          }
-        }
-      }
-    },
     "광고 제거": {
       "localizations": {
         "en": {
@@ -1693,6 +1677,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트 더 보기"
+          }
+        }
+      }
+    },
+    "힌트 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show hint"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "힌트 보기"
           }
         }
       }

@@ -40,7 +40,7 @@ struct GameScreen: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog("힌트 더 보기", isPresented: $askAd, titleVisibility: .visible) {
-            Button("광고 보고 힌트 받기") { Ads.shared.show { granted in if granted { applyHint() } } }
+            Button("힌트 보기") { Ads.shared.show { granted in if granted { applyHint() } } }
             Button("광고 제거") { showStore = true }
             Button("취소", role: .cancel) {}
         } message: {

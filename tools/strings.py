@@ -113,7 +113,7 @@ STRINGS = {
         "Time Attack times how long you take to solve ten puzzles from one stage without hints. Sign in to Game Center to post your records to the leaderboards.",
     # 광고 · 인앱 결제
     "힌트 더 보기": "More hints",
-    "광고 보고 힌트 받기": "Watch an ad for a hint",
+    "힌트 보기": "Show hint",
     "광고 제거": "Remove Ads",
     "취소": "Cancel",
     "첫 힌트는 무료이고, 다음 힌트부터는 짧은 광고가 나옵니다.": "The first hint is free. Further hints come after a short ad.",

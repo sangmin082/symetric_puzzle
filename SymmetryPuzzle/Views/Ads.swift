@@ -15,7 +15,7 @@ final class Ads: NSObject, ObservableObject {
         static let rewarded = "ca-app-pub-3940256099942544/1712485313"
         #else
         /// 전면 광고 단위 ID. 비어 있으면 보상형 광고를 대신 쓴다.
-        static let interstitial = ""
+        static let interstitial = "ca-app-pub-1063542820867439/7147994018"
         static let rewarded = "ca-app-pub-1063542820867439/3859485693"
         #endif
     }
