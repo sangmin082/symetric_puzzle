@@ -71,6 +71,10 @@ def main():
                      f"| {attrs.get('usesNonExemptEncryption')} | {beta.get('internalBuildState')} |")
         print("빌드", lines[-1])
 
+    def group_members():
+        data = call("GET", f"/v1/betaGroups/{group_id}/betaTesters", {"limit": 200})["data"]
+        return {t["id"]: t["attributes"] for t in data}
+
     users = call("GET", "/v1/users", {"limit": 200})["data"]
     added, failed, invited = 0, 0, 0
     for user in users:
@@ -78,36 +82,45 @@ def main():
         email = attrs.get("username")
         if not email:
             continue
-        found = call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 1})["data"]
-        if found:
-            ok, code, detail = attempt("POST", f"/v1/betaGroups/{group_id}/relationships/betaTesters",
-                                       {"data": [{"type": "betaTesters", "id": found[0]["id"]}]})
-        else:
+        mask = lambda text: text.replace(email, "<email>")[:300]
+        # 같은 이메일의 테스터 기록이 앱마다 따로 있을 수 있어, 응답만 믿지 않고 그룹 명단으로 확인한다
+        candidates = [t["id"] for t in call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 200})["data"]]
+        member = next((i for i in candidates if i in group_members()), None)
+        if member is None:
+            for candidate in candidates:
+                ok, code, detail = attempt("POST", f"/v1/betaGroups/{group_id}/relationships/betaTesters",
+                                           {"data": [{"type": "betaTesters", "id": candidate}]})
+                print(f"기존 테스터를 그룹에 넣기: {code} {'' if ok else mask(detail)}")
+                if candidate in group_members():
+                    member = candidate
+                    break
+        if member is None:
             ok, code, detail = attempt("POST", "/v1/betaTesters", {"data": {
                 "type": "betaTesters",
                 "attributes": {"email": email, "firstName": attrs.get("firstName"), "lastName": attrs.get("lastName")},
                 "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": group_id}]}},
             }})
-        if ok or code == 409:   # 409: 이미 그룹에 있음
-            added += 1
-            # 초대 메일을 (다시) 보낸다. 이미 수락한 테스터면 애플이 거절하는데, 그건 문제가 아니다.
-            tester = found or call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 1})["data"]
-            if tester:
-                state = call("GET", f"/v1/betaTesters/{tester[0]['id']}")["data"]["attributes"]
-                sent, icode, idetail = attempt("POST", "/v1/betaTesterInvitations", {"data": {
-                    "type": "betaTesterInvitations",
-                    "relationships": {
-                        "app": {"data": {"type": "apps", "id": app["id"]}},
-                        "betaTester": {"data": {"type": "betaTesters", "id": tester[0]["id"]}},
-                    },
-                }})
-                invited += 1 if sent else 0
-                print(f"테스터 상태 {state.get('state')} / 초대 방식 {state.get('inviteType')} / "
-                      f"초대 메일 {'보냄' if sent else f'안 보냄 ({icode}): ' + idetail.replace(email, '<email>')[:300]}")
-        else:
+            print(f"새 테스터로 그룹에 넣기: {code} {'' if ok else mask(detail)}")
+            fresh = [t["id"] for t in call("GET", "/v1/betaTesters", {"filter[email]": email, "limit": 200})["data"]]
+            members = group_members()
+            member = next((i for i in fresh if i in members), None)
+        if member is None:
             failed += 1
-            # 오류 본문에 이메일이 섞여 나올 수 있어 가린다
-            print(f"::warning::테스터 추가 실패 ({code}): {detail.replace(email, '<email>')[:400]}")
+            print("::warning::테스터를 그룹에 넣지 못했습니다")
+            continue
+        added += 1
+        state = group_members()[member]
+        # 초대 메일을 (다시) 보낸다. 이미 수락한 테스터면 애플이 거절하는데, 그건 문제가 아니다.
+        sent, icode, idetail = attempt("POST", "/v1/betaTesterInvitations", {"data": {
+            "type": "betaTesterInvitations",
+            "relationships": {
+                "app": {"data": {"type": "apps", "id": app["id"]}},
+                "betaTester": {"data": {"type": "betaTesters", "id": member}},
+            },
+        }})
+        invited += 1 if sent else 0
+        print(f"테스터 상태 {state.get('state')} / 초대 방식 {state.get('inviteType')} / "
+              f"초대 메일 {'보냄' if sent else f'안 보냄 ({icode}): ' + mask(idetail)}")
 
     summary(f"## TestFlight 내부 테스터\n\n팀 사용자 {len(users)}명 중 {added}명이 '{GROUP_NAME}' 그룹에 있습니다"
             + (f" (실패 {failed}명)." if failed else ".")
