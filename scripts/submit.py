@@ -16,6 +16,7 @@ API로 할 수 없는 것: 앱 개인정보 보호(수집 데이터) 답변 — 
 """
 
 import argparse
+import base64
 import datetime
 import hashlib
 import json
@@ -29,6 +30,8 @@ from asc import API, find_app, summary, token
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IAP_ID = "com.symmetrypuzzle.game.removeads"
+# 팔지 않는 지역 (중국 본토)
+EXCLUDED_TERRITORIES = {"CHN"}
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 BOOLEAN_RATINGS = {"gambling", "unrestrictedWebAccess", "lootBox", "advertising", "ageAssurance", "healthOrWellnessTopics",
                    "messagingAndChat", "parentalControls", "userGeneratedContent", "seventeenPlus", "socialNetworking"}
@@ -286,19 +289,58 @@ def set_free(app_id):
     return "무료"
 
 
+def territory_of(item):
+    linked = (item.get("relationships", {}).get("territory", {}).get("data") or {}).get("id")
+    if linked:
+        return linked
+    try:
+        raw = item["id"] + "=" * (-len(item["id"]) % 4)
+        return json.loads(base64.b64decode(raw)).get("t")
+    except (ValueError, AttributeError):
+        return None
+
+
 def set_availability(app_id):
     try:
-        api("GET", f"/v1/apps/{app_id}/appAvailabilityV2")
-        return "이미 정해져 있음"
+        current = api("GET", f"/v1/apps/{app_id}/appAvailabilityV2")["data"]["id"]
     except ApiError:
-        pass
-    territories = [t["id"] for t in pages("/v1/territories")]
-    api("POST", "/v2/appAvailabilities", body={
-        "data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True}, "relationships": {
-            "app": ref("apps", app_id),
-            "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${" + t + "}"} for t in territories]}}},
-        "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": True},
-                      "relationships": {"territory": ref("territories", t)}} for t in territories]})
+        current = None
+    if current is None:
+        territories = [t["id"] for t in pages("/v1/territories")]
+        api("POST", "/v2/appAvailabilities", body={
+            "data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True}, "relationships": {
+                "app": ref("apps", app_id),
+                "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${" + t + "}"} for t in territories]}}},
+            "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}",
+                          "attributes": {"available": t not in EXCLUDED_TERRITORIES},
+                          "relationships": {"territory": ref("territories", t)}} for t in territories]})
+        return f"{len(territories) - len(EXCLUDED_TERRITORIES)}곳 ({', '.join(sorted(EXCLUDED_TERRITORIES))} 제외)"
+    removed, selling = [], 0
+    for item in pages(f"/v2/appAvailabilities/{current}/territoryAvailabilities", {"include": "territory"}):
+        code = territory_of(item)
+        if code in EXCLUDED_TERRITORIES:
+            if item["attributes"].get("available"):
+                api("PATCH", f"/v1/territoryAvailabilities/{item['id']}", body={"data": {
+                    "type": "territoryAvailabilities", "id": item["id"], "attributes": {"available": False}}})
+            removed.append(code)
+        elif item["attributes"].get("available"):
+            selling += 1
+    missing = EXCLUDED_TERRITORIES - set(removed)
+    if missing:
+        raise ApiError(f"판매 지역 목록에서 {', '.join(sorted(missing))}을 찾지 못했습니다")
+    return f"{selling}곳 ({', '.join(sorted(removed))} 제외)"
+
+
+def set_iap_availability(app_id):
+    found = [i for i in pages(f"/v1/apps/{app_id}/inAppPurchasesV2", {"filter[productId]": IAP_ID})
+             if i["attributes"]["productId"] == IAP_ID]
+    if not found:
+        raise ApiError("인앱 결제 상품이 없습니다")
+    territories = [t["id"] for t in pages("/v1/territories") if t["id"] not in EXCLUDED_TERRITORIES]
+    api("POST", "/v1/inAppPurchaseAvailabilities", body={"data": {
+        "type": "inAppPurchaseAvailabilities", "attributes": {"availableInNewTerritories": True},
+        "relationships": {"inAppPurchase": ref("inAppPurchases", found[0]["id"]),
+                          "availableTerritories": {"data": [{"type": "territories", "id": t} for t in territories]}}}})
     return f"{len(territories)}곳"
 
 
@@ -431,6 +473,7 @@ def main():
         step(f"스크린샷 {locale}", lambda l=locale, i=loc_id: upload_screenshots(i, ROOT / "store/screenshots" / l))
     step("가격", lambda: set_free(app_id))
     step("판매 지역", lambda: set_availability(app_id))
+    step("인앱 결제 판매 지역", lambda: set_iap_availability(app_id))
     step("심사 연락처·메모", lambda: set_review_detail(app_id, version_id))
     step("Game Center", lambda: attach_game_center(version_id))
     step("인앱 결제 심사용 스크린샷", lambda: iap_review_screenshot(app_id, ROOT / "store/iap-review.png"))
