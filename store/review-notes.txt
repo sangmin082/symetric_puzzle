@@ -1,0 +1,31 @@
+No account, login or sample files are needed. The app works immediately after launch.
+
+1. PURPOSE AND AUDIENCE
+Symmetry Puzzle is a single-player logic puzzle game for a general audience (all ages) who enjoy spatial and shape puzzles. Each puzzle shows colored polyomino pieces on a grid. The player joins all pieces of one color into a single shape; when that shape is symmetric (mirror or point symmetry, as shown by the goal marker), that color is complete. A puzzle is cleared when every color is complete. The game offers 1,200 hand-checked puzzles in 12 stages of increasing difficulty, giving players spatial-reasoning practice in short sessions.
+
+2. HOW TO USE THE MAIN FEATURES
+- Launch the app and tap Start (or Continue) to open the next puzzle. Drag a piece to move it, tap a piece to rotate it. From stage 5, select a piece and tap Flip to mirror it.
+- Light bulb (top right) gives hints. The first hint in each puzzle is free. From the second hint, a prompt appears and a short interstitial ad is shown before the hint. If no ad is available the hint is given without an ad.
+- Stages: Home > Stages. A stage opens after 20 puzzles of the previous stage are solved.
+- Time Attack: Home > Time Attack. Solve 10 puzzles of one stage as fast as possible, no hints.
+- Survival: Home > Survival. Start with 60 seconds; each solved puzzle adds time; the run ends when time runs out.
+- Leaderboards: Home > Leaderboards (Game Center). Time Attack and Survival results are submitted when the player is signed in to Game Center. Game Center is optional.
+- Remove Ads: Home > Remove Ads, or the Remove Ads button in the hint prompt.
+
+3. EXTERNAL SERVICES
+- Google AdMob (Google Mobile Ads SDK): interstitial ad shown before additional hints.
+- Apple Game Center: leaderboards.
+- Apple StoreKit / In-App Purchase: the Remove Ads purchase.
+No other services are used. The app has no backend server, no analytics SDK, no authentication service and no AI service. All puzzles are bundled in the app and progress is stored on the device.
+
+4. REGIONAL DIFFERENCES
+The app functions identically in all regions where it is available. It is localized in Korean and English. It is not distributed in mainland China.
+
+5. REGULATED CONTENT / THIRD-PARTY MATERIAL
+Not applicable. The app is not in a regulated industry and contains no third-party content. The game, its puzzles and its artwork were created by the developer.
+
+6. IN-APP PURCHASE
+One non-consumable product: Remove Ads (com.symmetrypuzzle.game.removeads). After purchase, hints after the first one are given immediately without an ad. The purchase can be restored with Restore Purchase on the same screen. Nothing else is sold; all puzzles and modes are free.
+
+7. USER-GENERATED CONTENT / ACCOUNTS
+None. The app has no account creation, no login and no user-generated content.

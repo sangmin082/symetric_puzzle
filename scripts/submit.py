@@ -36,9 +36,7 @@ EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADAT
 BOOLEAN_RATINGS = {"gambling", "unrestrictedWebAccess", "lootBox", "advertising", "ageAssurance", "healthOrWellnessTopics",
                    "messagingAndChat", "parentalControls", "userGeneratedContent", "seventeenPlus", "socialNetworking"}
 SKIP_RATINGS = {"gracRatingClassificationNumber", "kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
-REVIEW_NOTES = ("No account is needed. The first hint in each puzzle is free; from the second hint an interstitial ad is "
-                "shown first. In-app purchase: Home > Remove Ads (non-consumable, removes that ad). "
-                "Game Center leaderboards: Home > Leaderboards.")
+REVIEW_NOTES = (ROOT / "store/review-notes.txt").read_text().strip()
 
 
 class ApiError(Exception):
@@ -447,6 +445,7 @@ def main():
     parser.add_argument("--version", default="1.0")
     parser.add_argument("--copyright", required=True)
     parser.add_argument("--submit", action="store_true")
+    parser.add_argument("--only-notes", action="store_true", help="심사 메모만 고친다")
     args = parser.parse_args()
 
     app = find_app(args.bundle_id)
@@ -457,6 +456,11 @@ def main():
     info_id = app_info(app_id)
     version_id, version_string, state = editable_version(app_id, args.version)
     summary(f"### 심사 제출 준비 — 버전 {version_string} (`{state}`)")
+    if args.only_notes:
+        step("심사 연락처·메모", lambda: set_review_detail(app_id, version_id))
+        for line in RESULTS:
+            summary(line)
+        return
     if state not in EDITABLE:
         summary(f"- 버전이 `{state}` 상태라 고칠 수 없습니다.")
         return
