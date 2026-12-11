@@ -96,7 +96,7 @@ def set_availability(iap_id):
     territories, path, params = [], "/v1/territories", {"limit": 200}
     while path:
         page = call("GET", path, params)
-        territories += [{"type": "territories", "id": t["id"]} for t in page["data"]]
+        territories += [{"type": "territories", "id": t["id"]} for t in page["data"] if t["id"] != "CHN"]  # 중국 본토 제외
         nxt = page.get("links", {}).get("next")
         path, params = ("/" + nxt.split("appstoreconnect.apple.com/", 1)[1] if nxt else None), None
     call("POST", "/v1/inAppPurchaseAvailabilities", body={"data": {

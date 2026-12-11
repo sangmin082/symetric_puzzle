@@ -30,4 +30,4 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
           bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
           "$RUNNER_TEMP/venv/bin/python" scripts/submit.py --bundle-id "$bundle_id" \
-            --copyright "$(date +%Y) ${{ github.repository_owner }}" ${{ inputs.submit && '--submit' || '' }}
+            --copyright "$(date +%Y) Sangmin Kang" ${{ inputs.submit && '--submit' || '' }}
