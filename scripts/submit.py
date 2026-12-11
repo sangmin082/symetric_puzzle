@@ -32,7 +32,7 @@ IAP_ID = "com.symmetrypuzzle.game.removeads"
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 BOOLEAN_RATINGS = {"gambling", "unrestrictedWebAccess", "lootBox", "advertising", "ageAssurance", "healthOrWellnessTopics",
                    "messagingAndChat", "parentalControls", "userGeneratedContent", "seventeenPlus", "socialNetworking"}
-SKIP_RATINGS = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
+SKIP_RATINGS = {"gracRatingClassificationNumber", "kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
 REVIEW_NOTES = ("No account is needed. The first hint in each puzzle is free; from the second hint an interstitial ad is "
                 "shown first. In-app purchase: Home > Remove Ads (non-consumable, removes that ad). "
                 "Game Center leaderboards: Home > Leaderboards.")
@@ -126,34 +126,58 @@ def set_age_rating(info_id):
         if key in SKIP_RATINGS:
             continue
         attributes[key] = (key == "advertising") if key in BOOLEAN_RATINGS else "NONE"
-    for _ in range(8):
+    for _ in range(12):
         try:
             api("PATCH", f"/v1/ageRatingDeclarations/{current['id']}", body={"data": {
                 "type": "ageRatingDeclarations", "id": current["id"], "attributes": attributes}})
             return "광고 있음, 나머지 없음"
         except ApiError as e:
-            # 형식이 다른 항목이 있으면 그 항목을 빼고 다시 시도한다
+            # 항목의 형식을 모르면 "NONE" → false → 빼기 순서로 맞춰 본다
             bad = [k for k in attributes if f"'{k}'" in str(e) or f"/{k}" in str(e)]
             if not bad:
                 raise
-            print("연령 등급에서 뺀 항목:", bad)
             for k in bad:
-                del attributes[k]
+                if attributes[k] == "NONE":
+                    attributes[k] = False
+                else:
+                    del attributes[k]
+            print("연령 등급에서 고친 항목:", bad)
     raise ApiError("연령 등급 항목을 맞추지 못했습니다")
 
 
 def set_info_localizations(info_id, meta):
-    have = {l["attributes"]["locale"]: l["id"] for l in pages(f"/v1/appInfos/{info_id}/appInfoLocalizations")}
+    have = {l["attributes"]["locale"]: l for l in pages(f"/v1/appInfos/{info_id}/appInfoLocalizations")}
+    notes = []
     for locale, m in meta.items():
-        attributes = {"name": m["name"], "subtitle": m["subtitle"], "privacyPolicyUrl": m["privacyPolicyUrl"]}
+        attributes = {"subtitle": m["subtitle"], "privacyPolicyUrl": m["privacyPolicyUrl"]}
         if locale in have:
-            api("PATCH", f"/v1/appInfoLocalizations/{have[locale]}", body={"data": {
-                "type": "appInfoLocalizations", "id": have[locale], "attributes": attributes}})
+            ident = have[locale]["id"]
+            api("PATCH", f"/v1/appInfoLocalizations/{ident}", body={"data": {
+                "type": "appInfoLocalizations", "id": ident, "attributes": attributes}})
         else:
-            api("POST", "/v1/appInfoLocalizations", body={"data": {
-                "type": "appInfoLocalizations", "attributes": dict(attributes, locale=locale),
-                "relationships": {"appInfo": ref("appInfos", info_id)}}})
-    return ", ".join(meta)
+            ident = None
+        # 이름은 다른 개발자가 이미 쓰고 있을 수 있어, 후보를 차례로 시도한다
+        chosen = None
+        for name in m["names"]:
+            try:
+                if ident:
+                    if have[locale]["attributes"].get("name") != name:
+                        api("PATCH", f"/v1/appInfoLocalizations/{ident}", body={"data": {
+                            "type": "appInfoLocalizations", "id": ident, "attributes": {"name": name}}})
+                else:
+                    ident = api("POST", "/v1/appInfoLocalizations", body={"data": {
+                        "type": "appInfoLocalizations", "attributes": dict(attributes, locale=locale, name=name),
+                        "relationships": {"appInfo": ref("appInfos", info_id)}}})["data"]["id"]
+                chosen = name
+                break
+            except ApiError as e:
+                if "DUPLICATE" not in str(e):
+                    raise
+                print(f"[{locale}] 이미 쓰이는 이름: {name}")
+        if chosen is None:
+            raise ApiError(f"{locale}: 쓸 수 있는 이름이 없습니다 ({', '.join(m['names'])})")
+        notes.append(f"{locale} “{chosen}”")
+    return ", ".join(notes)
 
 
 # ---------- 2. 버전
