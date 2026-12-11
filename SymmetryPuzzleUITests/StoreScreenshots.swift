@@ -88,4 +88,13 @@ final class StoreScreenshots: XCTestCase {
         XCTAssertTrue(app.buttons["timeattack-1"].waitForExistence(timeout: 5))
         shot("7 타임어택")
     }
+
+    /// 인앱 결제 심사용 — 스토어 스크린샷에는 쓰지 않는다
+    func test8_RemoveAds() {
+        let entry = app.buttons["removeAds"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+        entry.tap()
+        XCTAssertTrue(app.buttons["buyRemoveAds"].waitForExistence(timeout: 5))
+        shot("8 광고 제거")
+    }
 }
