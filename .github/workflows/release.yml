@@ -1,0 +1,33 @@
+name: App Store submit
+
+# App Store Connect에 설명·스크린샷·가격·심사 정보를 채우고, "submit"을 켜면 심사에 제출한다.
+# 값은 store/metadata.json, 스크린샷은 store/screenshots/ 에 있다.
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: 준비가 끝나면 심사에 제출
+        type: boolean
+        default: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write API key
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+      - name: Prepare and submit
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
+          "$RUNNER_TEMP/venv/bin/python" scripts/submit.py --bundle-id "$bundle_id" \
+            --copyright "$(date +%Y) ${{ github.repository_owner }}" ${{ inputs.submit && '--submit' || '' }}
