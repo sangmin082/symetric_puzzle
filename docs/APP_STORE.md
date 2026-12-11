@@ -18,12 +18,12 @@ App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 �
 
 ## URL
 
-GitHub Pages를 `docs/` 폴더로 켜면 아래 주소가 열린다 (Settings › Pages › Branch: main, /docs).
+공개 저장소의 문서를 그대로 쓴다 (GitHub Pages를 켜지 않아도 열린다). 실제 제출 값은 `store/metadata.json`에 있다.
 
 | 항목 | 값 |
 |---|---|
-| 지원 URL | https://sangmin082.github.io/symetric_puzzle/ |
-| 개인정보 처리방침 URL | https://sangmin082.github.io/symetric_puzzle/privacy.html |
+| 지원 URL | https://github.com/sangmin082/symetric_puzzle/blob/main/docs/SUPPORT.md |
+| 개인정보 처리방침 URL | https://github.com/sangmin082/symetric_puzzle/blob/main/docs/PRIVACY.md |
 
 ## 앱 개인정보 보호
 
@@ -97,12 +97,12 @@ AdMob 광고가 들어가므로 "데이터를 수집함"을 고르고 아래처�
 | 항목 | 값 |
 |---|---|
 | 이름 | Symmetry Puzzle |
-| 부제 | Fit pieces into symmetric shapes |
+| 부제 | Make every color symmetric |
 
 프로모션 텍스트:
 
 ```
-Join same-colored pieces into a symmetric shape. Start with two pieces and work up to four colors, four pieces and point symmetry — 1,200 puzzles in 12 stages, plus a Survival mode against the clock.
+Join same-colored pieces into a symmetric shape. 1,200 puzzles in 12 stages, from two pieces to four colors, plus Time Attack and Survival modes.
 ```
 
 설명:
