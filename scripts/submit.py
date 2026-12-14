@@ -184,26 +184,30 @@ def set_info_localizations(info_id, meta):
 # ---------- 2. 버전
 
 def editable_version(app_id, version_string):
+    """요청한 버전 번호의 버전을 찾고, 없으면 만든다. 고칠 수 있는 다른 버전이 있으면 번호를 바꿔 쓴다."""
     versions = api("GET", f"/v1/apps/{app_id}/appStoreVersions", {"filter[platform]": "IOS", "limit": 20})["data"]
+    state_of = lambda v: v["attributes"].get("appVersionState") or v["attributes"].get("appStoreState")
     for v in versions:
-        state = v["attributes"].get("appVersionState") or v["attributes"].get("appStoreState")
-        if state in EDITABLE:
-            return v["id"], v["attributes"]["versionString"], state
-    if versions:
-        v = versions[0]
-        state = v["attributes"].get("appVersionState") or v["attributes"].get("appStoreState")
-        return v["id"], v["attributes"]["versionString"], state
+        if v["attributes"]["versionString"] == version_string:
+            return v["id"], version_string, state_of(v)
+    for v in versions:
+        if state_of(v) in EDITABLE:
+            api("PATCH", f"/v1/appStoreVersions/{v['id']}", body={"data": {
+                "type": "appStoreVersions", "id": v["id"], "attributes": {"versionString": version_string}}})
+            return v["id"], version_string, state_of(v)
     created = api("POST", "/v1/appStoreVersions", body={"data": {
         "type": "appStoreVersions", "attributes": {"platform": "IOS", "versionString": version_string},
         "relationships": {"app": ref("apps", app_id)}}})["data"]
     return created["id"], version_string, "PREPARE_FOR_SUBMISSION"
 
 
-def set_version_localizations(version_id, meta):
+def set_version_localizations(version_id, meta, first_version=False):
     have = {l["attributes"]["locale"]: l["id"] for l in pages(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")}
     out = {}
     for locale, m in meta.items():
-        attributes = {k: m[k] for k in ("description", "keywords", "promotionalText", "supportUrl", "marketingUrl") if k in m}
+        attributes = {k: m[k] for k in ("description", "keywords", "promotionalText", "supportUrl", "marketingUrl", "whatsNew") if k in m}
+        if first_version:
+            attributes.pop("whatsNew", None)
         if locale in have:
             api("PATCH", f"/v1/appStoreVersionLocalizations/{have[locale]}", body={"data": {
                 "type": "appStoreVersionLocalizations", "id": have[locale], "attributes": attributes}})
@@ -469,7 +473,7 @@ def main():
     step("콘텐츠 권한", lambda: set_content_rights(app_id))
     step("연령 등급", lambda: set_age_rating(info_id))
     localizations = {}
-    step("설명·키워드", lambda: localizations.update(set_version_localizations(version_id, meta)) or ", ".join(meta))
+    step("설명·키워드", lambda: localizations.update(set_version_localizations(version_id, meta, first_version=version_string == "1.0")) or ", ".join(meta))
     step("이름·부제·개인정보 처리방침 URL", lambda: set_info_localizations(info_id, meta))
     step("저작권", lambda: set_version_attributes(version_id, args.copyright))
     step("빌드 연결", lambda: attach_build(app_id, version_id, version_string))

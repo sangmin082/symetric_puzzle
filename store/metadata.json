@@ -11,7 +11,8 @@
     "keywords": "대칭,퍼즐,도형,조각,블록,테트로미노,두뇌게임,공간지각,논리,선대칭,점대칭,거울,수학,서바이벌,symmetry",
     "supportUrl": "https://github.com/sangmin082/symetric_puzzle/blob/main/docs/SUPPORT.md",
     "privacyPolicyUrl": "https://github.com/sangmin082/symetric_puzzle/blob/main/docs/PRIVACY.md",
-    "marketingUrl": "https://sangmin082.github.io/"
+    "marketingUrl": "https://sangmin082.github.io/",
+    "whatsNew": "개발자 웹사이트 정보를 추가하고 안정성을 개선했습니다."
   },
   "en-US": {
     "names": [
@@ -25,6 +26,7 @@
     "keywords": "symmetry,puzzle,shapes,pieces,blocks,polyomino,brain,logic,spatial,mirror,geometry,math,survival",
     "supportUrl": "https://github.com/sangmin082/symetric_puzzle/blob/main/docs/SUPPORT.md",
     "privacyPolicyUrl": "https://github.com/sangmin082/symetric_puzzle/blob/main/docs/PRIVACY.md",
-    "marketingUrl": "https://sangmin082.github.io/"
+    "marketingUrl": "https://sangmin082.github.io/",
+    "whatsNew": "Added developer website information and improved stability."
   }
 }
