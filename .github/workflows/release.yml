@@ -9,6 +9,9 @@ on:
         description: 준비가 끝나면 심사에 제출
         type: boolean
         default: false
+      version:
+        description: 버전 번호
+        default: "1.0.1"
       only_notes:
         description: 심사 메모(store/review-notes.txt)만 고친다
         type: boolean
@@ -33,5 +36,5 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
           bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
-          "$RUNNER_TEMP/venv/bin/python" scripts/submit.py --bundle-id "$bundle_id" \
+          "$RUNNER_TEMP/venv/bin/python" scripts/submit.py --bundle-id "$bundle_id" --version "${{ inputs.version }}" \
             --copyright "$(date +%Y) Sangmin Kang" ${{ inputs.submit && '--submit' || '' }} ${{ inputs.only_notes && '--only-notes' || '' }}
