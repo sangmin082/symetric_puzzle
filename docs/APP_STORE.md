@@ -25,6 +25,7 @@ App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 �
 |---|---|
 | 지원 URL | https://github.com/sangmin082/symetric_puzzle/blob/main/docs/SUPPORT.md |
 | 개인정보 처리방침 URL | https://github.com/sangmin082/symetric_puzzle/blob/main/docs/PRIVACY.md |
+| 마케팅 URL | https://sangmin082.github.io/ — AdMob이 이 도메인의 `app-ads.txt`로 앱을 확인한다 |
 
 ## 앱 개인정보 보호
 

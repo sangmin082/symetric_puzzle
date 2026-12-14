@@ -203,7 +203,7 @@ def set_version_localizations(version_id, meta):
     have = {l["attributes"]["locale"]: l["id"] for l in pages(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")}
     out = {}
     for locale, m in meta.items():
-        attributes = {k: m[k] for k in ("description", "keywords", "promotionalText", "supportUrl")}
+        attributes = {k: m[k] for k in ("description", "keywords", "promotionalText", "supportUrl", "marketingUrl") if k in m}
         if locale in have:
             api("PATCH", f"/v1/appStoreVersionLocalizations/{have[locale]}", body={"data": {
                 "type": "appStoreVersionLocalizations", "id": have[locale], "attributes": attributes}})
